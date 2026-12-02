@@ -1,0 +1,116 @@
+% Section 1 of the combined book (book/micro_book.tex). Label prefix: mf:
+% Philosophy of physics around the book: what a state is, relative to what it is described, what a measurement costs,
+% and what time is. The works of Adlam and Kastner cited here were read as abstracts only.
+\section{Philosophical connections: discernibility, relations, measurement and time}\label{mf:philosophy}
+A derivation of mechanics from assumptions about states is a philosophical project as much as a mathematical one: it
+has to say what a state is before it can say how one evolves. This section places the book among recent work in the
+philosophy of physics by Emily Adlam and Ruth Kastner. It is a map and not an argument. \emph{We read these nine works
+as abstracts only}, so each is described by what its abstract says, and a connection drawn here is ours: we do not
+claim that either author would accept it, or that Carcassi's derivation supports their positions. Where a connection
+touches something the book computes, the equation is given.
+
+\subsection{A state is what can be told apart}\label{mf:discernibility}
+The oldest question here is Leibniz's: can two things differ only in number, with no property to tell them apart?
+Identical quantum particles are the usual threat to his principle that they cannot. Adlam argues that the principle
+can probably be kept if discernibility is judged from an internal physical perspective, since a reference frame
+inside the system can tell apart what no external frame can~\cite{adlam-indiscernibility}.
+
+Carcassi's derivation makes discernibility the starting point and not a puzzle: a state is defined by what an
+experiment can distinguish, a label is a set of states, and counting labels is the whole of the argument
+(Appendix~\ref{mc:counting}, Eq.~\eqref{ceq:ccl_labels}). The quantum case is where indiscernibility enters by
+assumption. An irreducible system has fragments that the state cannot tell apart, and the only freedom left is to
+relabel them, which is a complex number (Appendix~\ref{mc:quantum}, Eq.~\eqref{ceq:cip_relabelling}).
+
+The tilings give Adlam's distinction a small exact model. On a closed surface the gauged register cannot read a single
+bit: the map from bits to links sends every operator that reads one bit to zero. Remove one cone point, and the same
+operator becomes a string of links running from the bit to the hole; the bit is discernible relative to a marked
+place inside the system and not from outside (Appendix~\ref{mm:gauge}). Nothing here decides the metaphysical
+question. It shows that ``discernible relative to an internal reference and not otherwise'' is a property a finite
+model can have, with a count attached: the free bits of a region are those on its boundary
+\checked{Eq.~\eqref{ceq:ghr_boundary_bound}}.
+
+\subsection{Labels, and whether permuting them is physical}\label{mf:labels}
+The textbook reason for symmetrising the states of identical particles is that particle labels are redundant.
+Kastner disputes that this holds universally: in electron scattering two physically distinct channels correspond to
+permuting the labels, so symmetrisation cannot be assumed in every case~\cite{kastner-symmetrization}.
+
+The derivation has labels of two kinds, and the difference is the one at issue. The labels of states are physical:
+they are what experiments distinguish. The labels of fragments are dummy variables, introduced only to count, and a
+transformation of them is physical only through what it does to the count (the amount of material) and to the
+correlation between two states (Eqs.~\eqref{ceq:cip_relabelling} and~\eqref{ceq:cip_interference}). On the tilings the
+exchange of two labels is an operator one can write down: the coupling of two cone points is one minus the exchange of
+their spins \checked{Eq.~\eqref{ceq:ghr_loop_values}}, so the energy of the register is a count of how far a state is
+from symmetric under each exchange. In that model a permutation is not a redundancy; it is the Hamiltonian. This is
+an instance in the direction of Kastner's caution, in a toy model, and no more.
+
+\subsection{Described relative to what}\label{mf:relational}
+Relational quantum mechanics holds that a quantum state describes a system relative to another system. Adlam
+develops a version in which the relations are part of the theory and dynamical~\cite{adlam-relationality}, and
+argues that a ``collapse'' is the discontinuity in a description when the system interacts with the very reference
+system relative to which it is described, because a reference system is not described relative to
+itself; the price is that quantum mechanics does not describe all physical facts~\cite{adlam-collapse}.
+
+Three things in this book have that shape. First, the information entropy of a distribution is not a number attached
+to the distribution: it is relative to the coordinates, and changes by $\ln J$ when they change
+(Appendix~\ref{mc:information}, Eq.~\eqref{ceq:gci_entropy_law}). Second, the derivation separates a state from an
+unstated part that the state does not describe, and treats measurement as a different process from deterministic and
+reversible evolution; its authors say plainly that the assumptions cannot be fundamental for that reason
+(Appendix~\ref{mc:quantum}). A description that is complete for reversible evolution and silent about measurement is
+close in form to Adlam's conclusion, reached from another side. Third, the knowledge base itself is relational in a
+modest sense: a letter is not a quantity, and an equation can be joined to another only through a declared reading
+(Section~\ref{sec:kb}). The finite-detector argument of Banks belongs here too: what can be described depends on the
+system doing the describing \checked{Eq.~\eqref{ceq:gcr_state_count}}.
+
+\subsection{What a measurement costs: one bit}\label{mf:bit}
+Kastner argues that Maxwell's demon is defeated by the entropy cost of measurement and not of erasure: localising a
+molecule in a Szilard engine costs the quantity usually attributed to Landauer's principle~\cite{kastner-demon}. With
+Schlatter she models the entropy that must be produced when the absorption of a photon localises the
+absorber~\cite{schlatter-kastner}.
+
+The quantity is $\ln 2$, and it runs through the book. Halving the range of a uniform distribution lowers its
+information entropy by $\ln 2$, which is the entropy law with a Jacobian of two; in Boltzmann's formula it is
+$k_B\ln 2$ \checked{Eq.~\eqref{ceq:gcr_one_bit}}. It is the entropy of one bit of the tiling register, the bound per
+cut edge of the gauged model \checked{Eq.~\eqref{ceq:ghr_boundary_bound}}, and, compared with the semiclassical count,
+$4\ln 2$ Planck areas per edge. The classical uncertainty relation of the derivation says what localising costs at
+fixed entropy: the spread in momentum must grow \checked{Eq.~\eqref{ceq:ccl_uncertainty}}. So the book can state the
+size of the cost in several languages and show they agree. When it is paid, at measurement or at erasure, is a
+question about irreversible processes, which a derivation built on reversible evolution leaves open by construction.
+
+\subsection{Time: all at once, a record, and no arrow}\label{mf:time}
+Adlam distinguishes two ways of having retrocausality: a dynamical one, with influences running backward, and an
+``all-at-once'' one, in which probabilities are assigned to whole histories; she finds the second more coherent, and
+argues that accepting nonlocality without a preferred frame leads to it~\cite{adlam-retrocausality}. Kastner rejects
+the supposed conflict between physical time and experienced passage, on the view that spacetime supervenes on quantum
+processes and that physical theory can therefore support temporal becoming~\cite{kastner-time}.
+
+The derivation is clear about its own limit: deterministic and reversible evolution cannot supply an arrow, and time
+has to come from another process (Appendix~\ref{mc:quantum}). Its classical anti-states make a related point without
+any metaphysics: a parameter can run against time while nothing physical goes backward
+\checked{Eq.~\eqref{ceq:crl_antistates}}.
+
+An aperiodic tiling is the cleanest example we know of an all-at-once structure. It is fixed by a global condition
+and not built by a local rule: for the Spectre tiling the monotile paper argues, with a computer search for the last
+step, that no finite patch can be changed alone and that a hole has one filling
+(Appendix~\ref{mm:ribbons}, Eq.~\eqref{ceq:ghr_hole_radius}). A constraint on the whole fixes each part, with no
+signal passing between them. That is the form of Adlam's all-at-once picture, in a setting where nothing is quantum
+and nothing is causal; it shows the form is consistent, not that nature has it. And the tilings separate two things
+that talk of time often runs together: the order in which a substitution emits its tiles is a record that can be
+read one way only, while no dynamics of the model prefers a direction, and the handedness of the tiling is
+independent of the sign that time reversal flips \checked{Eq.~\eqref{ceq:ghr_reflections}}. A record with a direction
+and no arrow is at least a reminder that the two are different questions.
+
+\subsection{Interference needs every component}\label{mf:interference}
+Kastner's analysis of a nested-interferometer experiment argues that an account using only one component of the
+wave function cannot match the data~\cite{kastner-photons}. The book has nothing to say about that experiment or
+about the interpretations compared. The one point of contact is elementary: in the derivation amounts of material add
+with a term in the cosine of the phase difference, so a component cannot be dropped without changing the count, and
+in the model of fragment labels that term is a correlation coefficient
+\checked{Eq.~\eqref{ceq:cip_interference}}.
+
+\subsection{What this section does and does not do}\label{mf:limits}
+It places computed statements beside philosophical positions that have the same form. It does not test the positions,
+and the computed statements would be the same if the positions were false. The works were read as abstracts; a
+reader who wants the arguments should go to them. The value we see is in the other direction: a philosophical claim
+about discernibility, relational description or time is easier to assess when there is a small model in which the
+corresponding property can be counted, and the tilings, with Carcassi's derivation to say what counting means, are
+such models.
