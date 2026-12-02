@@ -243,9 +243,9 @@ def related_section(by_key) -> tuple[str, set[str]]:
                 f"\\begin{{equation}}\\label{{ceq:{eq.key}}}\n  {eq.latex(multiline=True)}\n\\end{{equation}}\n")
     tex = (
         "\\section{Recent references and the graph}\\label{sec:related}\n"
-        "The tiny edition of the derivation cites three further works, listed with the others in the README. "
-        "They are context for the derivation, and the graph holds them as references; two touch an equation of the "
-        "library, and one does not.\n\n"
+        "The tiny edition of the derivation cites three further works, listed with the others in the README, and the "
+        "combined book adds works on measurement and entropy. They are context for the derivation, and the graph holds "
+        "them as references; some touch an equation of the library, and one does not.\n\n"
         "\\paragraph{Time and its arrow.} Kiefer, Chataignier and Tyagi obtain a classical time and an arrow from "
         "the Wheeler--DeWitt equation, with the arrow carried by the growth of entanglement and a boundary condition of "
         "zero initial entanglement at small scale factor, which they call a reasonable choice and present as "
@@ -263,8 +263,16 @@ def related_section(by_key) -> tuple[str, set[str]]:
         "escaping~\\cite{eroshenko-warp}; it needs matter violating the energy conditions, and the author calls the "
         "last step highly hypothetical. The graph can state one fact about it, the speed the layer has to exceed.\n"
         + show("gcr_horizon_escape") + "\n"
-        "The metric of the paper is not in the graph.\n")
-    return tex, {"kiefer-time", "banks-observers", "eroshenko-warp"}
+        "The metric of the paper is not in the graph.\n\n"
+        "\\paragraph{Measurement and one bit.} Kastner argues that what protects the second law from Maxwell's demon is "
+        "the entropy cost of measurement, the localising of a molecule, and that this cost is the quantity associated "
+        "with Landauer's principle~\\cite{kastner-demon}; with Schlatter she models the entropy produced when the "
+        "absorption of a photon localises the absorber~\\cite{schlatter-kastner}. The quantity is one the graph has in "
+        "three places: the entropy law of Section~\\ref{sec:carcassi-info} for a Jacobian of two, Boltzmann's formula for "
+        "half the microstates, and one bit of the tiling register of Appendix~\\ref{app:hr}.\n"
+        + show("gcr_one_bit") + "\n"
+        "Whether the cost is paid at measurement or at erasure is the argument of those papers and is not tested.\n")
+    return tex, {"kiefer-time", "banks-observers", "eroshenko-warp", "kastner-demon", "schlatter-kastner"}
 
 
 def conclusion() -> str:

@@ -518,21 +518,33 @@ BOOK_LINKS = {
 BOOK_LINKS_FULL = {"sec:kb": "me:graph", "app:registered": "me:equations", "sec:carcassi": "sec:entry-carcassi"}
 
 
+# headings with a philosophical context in Section 1 of the book (book/micro_philosophy.tex)
+BOOK_LINKS_CONTEXT = {
+    "sec:carcassi-counting": "mf:discernibility", "sec:carcassi-inner": "mf:labels", "sec:carcassi-quantum": "mf:relational",
+    "sec:carcassi-info": "mf:bit", "sec:related": "mf:bit", "sec:carcassi-relativistic": "mf:time", "app:hr": "mf:philosophy",
+    "sec:kb": "mf:relational",
+}
+
+
 def book_links(tex: str) -> str:
-    """Pointers that only the book prints: after a heading, to its background appendix and to its full version; and
-    beside each displayed registered equation, to its entry (source, note and the list of checks) in the book."""
-    for label, target in BOOK_LINKS.items():
+    """Pointers that only the book prints: after a heading, to its background appendix, its full version and its
+    philosophical context; and beside each displayed registered equation, to its entry in the book."""
+    for label in sorted(set(BOOK_LINKS) | set(BOOK_LINKS_FULL) | set(BOOK_LINKS_CONTEXT)):
         marker = "\\label{" + label + "}\n"
-        if marker in tex:
-            more = BOOK_LINKS_FULL.get(label)
-            full = (" \\emph{In full: Appendix~\\ref{" + more + "}.}") if more else ""
-            tex = tex.replace(marker, marker + "\\inbook{\\emph{Background: Appendix~\\ref{" + target + "}.}" + full + " }", 1)
-    for label, more in BOOK_LINKS_FULL.items():
-        marker = "\\label{" + label + "}\n"
-        if label not in BOOK_LINKS and marker in tex:
-            tex = tex.replace(marker, marker + "\\inbook{\\emph{In full: Appendix~\\ref{" + more + "}.} }", 1)
+        if marker not in tex:
+            continue
+        parts = []
+        if label in BOOK_LINKS:
+            kind = "Section" if BOOK_LINKS[label].startswith("mp:") else "Appendix"
+            parts.append("Background: " + kind + "~\\ref{" + BOOK_LINKS[label] + "}.")
+        if label in BOOK_LINKS_FULL:
+            parts.append("In full: Appendix~\\ref{" + BOOK_LINKS_FULL[label] + "}.")
+        if label in BOOK_LINKS_CONTEXT:
+            parts.append("Context: Section~\\ref{" + BOOK_LINKS_CONTEXT[label] + "}.")
+        tex = tex.replace(marker, marker + "\\inbook{\\emph{" + " ".join(parts) + "} }", 1)
     return re.sub(r"\n\\begin\{equation\}\\label\{ceq:([^}]*)\}",
                   lambda m: " \\inbook{\\textit{Entry: Eq.~\\eqref{eq:" + m.group(1) + "}.}}" + m.group(0), tex)
+
 
 CARCASSI_MODELS = ("carcassi", "carcassi_bridges", "classical_counting", "classical_relativistic", "complex_inner_product", "irreducible_evolution")
 

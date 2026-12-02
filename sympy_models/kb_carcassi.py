@@ -277,6 +277,67 @@ REFERENCES.update({
         status="Not peer reviewed; abstract page read, not checked."),
 })
 
+# philosophy of physics: works tied to the book in Section 1 of the combined book (book/micro_philosophy.tex).
+# Each was read as an abstract only; the notes say what the abstract says.
+REFERENCES.update({
+    "adlam-retrocausality": dict(
+        tag="Ad1", entry=ENTRY, authors="E. Adlam", title="Two Roads to Retrocausality",
+        year=2022, url="https://arxiv.org/abs/2201.12934",
+        note="arXiv:2201.12934. Argues that an 'all-at-once' conception of retrocausality, with probabilities assigned to "
+             "whole histories, is more coherent than a dynamical one, and that accepting nonlocality without a preferred "
+             "frame leads to it.", status="arXiv preprint; abstract read."),
+    "adlam-collapse": dict(
+        tag="Ad2", entry=ENTRY, authors="E. Adlam",
+        title="Why does the wavefunction 'collapse' in relational approaches to quantum mechanics?",
+        year=2026, url="https://arxiv.org/abs/2604.12094",
+        note="arXiv:2604.12094. Quantum events as a discontinuity of description when a system interacts with the "
+             "reference system relative to which it is described, since a reference system is not described relative to "
+             "itself; quantum mechanics then does not describe all physical facts.", status="arXiv preprint; abstract read."),
+    "adlam-relationality": dict(
+        tag="Ad3", entry=ENTRY, authors="E. Adlam", title="What kind of relationality does quantum mechanics exhibit?",
+        year=2026, url="https://link.springer.com/article/10.1007/s13194-025-00709-6", doi="10.1007/s13194-025-00709-6",
+        note="European Journal for Philosophy of Science 16, 8. Develops the relational quantum mechanics of Adlam and "
+             "Rovelli (2023), in which the quantum relations are part of the theory and dynamical.",
+        status="Published; abstract read."),
+    "adlam-indiscernibility": dict(
+        tag="Ad4", entry=ENTRY, authors="E. Adlam", title="Quantum Indiscernibility and Perspectivalism",
+        year=2026, url="https://digitalcommons.chapman.edu/scs_articles/1180/", doi="10.53941/hihep.2026.100004",
+        note="Highlights in High-Energy Physics 2 (1), 4. An internal physical perspective can discern entities that "
+             "external reference frames cannot, a reading of weak discernibility under which the identity of "
+             "indiscernibles can probably be kept.", status="Published; abstract read."),
+    "kastner-time": dict(
+        tag="Ka1", entry=ENTRY, authors="R. E. Kastner", title="Physical Time as Human Time",
+        year=2023, url="https://arxiv.org/abs/2307.07668",
+        note="arXiv:2307.07668. Rejects the 'two times problem': physical theory can support temporal dynamism if "
+             "spacetime supervenes on quantum processes.", status="arXiv preprint; abstract read."),
+    "kastner-photons": dict(
+        tag="Ka2", entry=ENTRY, authors="R. E. Kastner",
+        title="Where Photons Have Been: Nowhere Without All Components of Their Wavefunctions",
+        year=2025, url="https://arxiv.org/abs/2507.06362",
+        note="arXiv:2507.06362. On the nested-interferometer experiment of Danan et al.: an account using only the "
+             "first-order component of the wavefunction does not match the data; the transactional interpretation is "
+             "argued to account for it.", status="arXiv preprint; abstract read."),
+    "kastner-demon": dict(
+        tag="Ka3", entry=ENTRY, authors="R. E. Kastner",
+        title="Maxwell's Demon Is Foiled by the Entropy Cost of Measurement, Not Erasure",
+        year=2025, url="https://arxiv.org/abs/2503.18186", doi="10.3390/foundations5020016",
+        note="arXiv:2503.18186. Argues that the entropy cost that protects the second law is that of measurement, and that "
+             "localising a molecule in a Szilard engine costs the quantity associated with Landauer's principle.",
+        status="Published (DOI as listed on arXiv); abstract read."),
+    "schlatter-kastner": dict(
+        tag="SK", entry=ENTRY, authors="A. Schlatter and R. E. Kastner", title="A Model of Entropy Production",
+        year=2024, url="https://arxiv.org/abs/2412.20554", doi="10.1038/s41598-024-81671-w",
+        note="arXiv:2412.20554. In the transactional interpretation the absorption of a photon localises the absorber and "
+             "lowers its information entropy, which must be balanced by entropy production; a model of that production.",
+        status="Published (DOI as listed on arXiv); abstract read."),
+    "kastner-symmetrization": dict(
+        tag="Ka4", entry=ENTRY, authors="R. E. Kastner", title="The Physics Behind Symmetrization",
+        year=2026, url="https://arxiv.org/abs/2606.22298",
+        note="arXiv:2606.22298. Disputes that states of same-type particles must be symmetrised because labels are "
+             "redundant: in electron scattering two distinct channels correspond to permuting the labels.",
+        status="arXiv preprint; abstract read."),
+})
+
 REPOSITORY = {
     "authors": "Gabriele Carcassi and co-authors, collected by brentharts", "tag": "physics",
     "title": "physics: the papers and notes of Gabriele Carcassi",
