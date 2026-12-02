@@ -73,6 +73,7 @@ def build_and_verify():
     _knowledge_base_joins()
     _bridge_to_tilings()
     _related_work()
+    _hartshorn_romanov()
 
 
 # --------------------------------------------------------------------------------------------------
@@ -561,3 +562,100 @@ def _related_work():
         for passed in j2.verify():
             check(NAME, passed, True, eq=e2)
     BRIDGES[e2.key] = ["Schwarzschild radius", "Escape velocity"]
+
+
+# --------------------------------------------------------------------------------------------------
+def _hartshorn_romanov():
+    """Four statements of 'Gauging the Monotile' [HRG] recomputed here, and their place in the graph (Appendix C)."""
+    # (1) the levels: dim H_k = invariants of 12 spin-1/2 punctures at level k = closed 12-step walks on the path A_{k+1}
+    def invariants(k, n=12):
+        A = sp.zeros(k + 1, k + 1)
+        for i in range(k):
+            A[i, i + 1] = A[i + 1, i] = 1
+        return (A**n)[0, 0]
+    quoted = [1, 32, 89, 122, 131, 132]
+    got = [invariants(k) for k in range(1, 7)]
+    e = _eq("ghr_levels", "The gauge-invariant space at each level",
+            "derived: the dimensions quoted in [HRG] Eq. (2), recomputed from the fusion rule of spin 1/2",
+            r"\dim\mathcal H_k=(A_{k+1}^{12})_{00}:\ 1,\,32,\,89,\,122,\,131,\,132=C_6,\ \ k=1,\dots,6;\quad "
+            r"\dim\mathcal H_2=2^5,\ \ S_{\max}=\ln\dim\mathcal H_k",
+            "The paper reads each of twelve cone-point bits as a spin-1/2 puncture and keeps the SU(2)-invariant states, with a "
+            "level k from the skein quantisation. The number of invariant states is the number of closed walks of twelve steps "
+            "from the end node of the path with k+1 nodes (the fusion graph of spin 1/2 at level k). The graph recomputes the "
+            "six numbers the paper gives, the limit 132 = C_6 (the Catalan number, the invariants of twelve spins without a level), "
+            "and level 2: 32 = 2^5, the even-parity half of 2^6, the Fock space of the six complex fermions of twelve "
+            "Majorana modes, as the paper says. Whether the model is the skein quantisation away from the icosahedron is assumed "
+            "in the paper and not tested here. The logarithm of a dimension is the entropy of the uniform state of the register, "
+            "the finite counterpart of the entropy of [GCI], which is relative to a measure.",
+            ["hr-gauging-monotile", "carcassi-information"], kind="derived")
+    check(NAME, "closed 12-step walks on the paths A_2 ... A_7 are 1, 32, 89, 122, 131, 132, the paper's dimensions", got == quoted, eq=e)
+    check(NAME, "the limit is the Catalan number C_6 = 132, and k = 7 adds nothing", sp.catalan(6) == 132 and invariants(7) == 132, eq=e)
+    check(NAME, "level 2: 32 = 2^5, half of the 2^6 states of six fermion modes", invariants(2) == 2**5, eq=e)
+    check(NAME, "the largest entropy of the register falls from ln 132 to ln 32 to ln 1 as the level falls",
+          float(sp.log(132)) > float(sp.log(32)) > float(sp.log(1)) == 0, eq=e)
+    BRIDGES[e.key] = ["Entropy under change of variables"]
+
+    # (2) the radius of Result 2: R_{n+1} = R_n + r lam^n + D lam^{n+1}, lam^2 = 4 + sqrt 15
+    lam = sp.sqrt(4 + sp.sqrt(15))
+    r_, D_ = 10, sp.Rational(7, 2)
+    x_ = sp.symbols("x")
+    fixed = sp.solve(sp.Eq(x_, x_ / lam + r_ / lam + D_), x_)[0]            # x_n = R_n / lam^n
+    rho = sp.simplify((r_ + D_ * lam) / (lam - 1))
+    e2 = _eq("ghr_hole_radius", "The radius of a hole that fixes a Spectre tiling",
+             "derived: Eq. (3) of [HRG], recomputed; the Spectre factor is the library's",
+             r"R_{n+1}=R_n+r\lambda^n+D\lambda^{n+1},\ \ \lambda^2=\mu=4+\sqrt{15}\ \Longrightarrow\ "
+             r"\lim_{n\to\infty}\frac{R_n}{\lambda^n}\le\rho_*=\frac{r+D\lambda}{\lambda-1}\approx 11.0\ (r=10,\ D=3.5)",
+             "A finite difference of two tilings at level n has a radius that grows with the length factor lambda, the square "
+             "root of the library's area factor mu; the ratio of the radius to lambda^n settles at the fixed point of a "
+             "linear map, which is the paper's bound 11.0. The graph checks the algebra and the tie to the library's factor. "
+             "The constants r = 10 and D = 3.5 are the paper's numerical estimates (r a lower estimate), and the step that "
+             "a hole of that size has one filling is the paper's, searched in floating point, not proved.",
+             ["hr-gauging-monotile", "hartshorn-romanov"], kind="derived")
+    check(NAME, "the fixed point of x -> x/lam + r/lam + D is (r + D lam)/(lam - 1)", sp.simplify(fixed - rho) == 0, eq=e2)
+    check(NAME, "rho_* = 10.98, which the paper rounds to 11.0", 10.97 < float(rho) < 10.98, eq=e2)
+    check(NAME, "lam^2 is the library's inflation factor 4 + sqrt 15, a root of mu^2 = 8 mu - 1",
+          _holds("Spectre inflation factor", mu=lam**2) and _holds("Spectre inflation quadratic", mu=lam**2), eq=e2)
+    check(NAME, "the map is a contraction for lam > 1, so the limit exists: 1/lam < 1", float(1 / lam) < 1, eq=e2)
+    BRIDGES[e2.key] = ["Spectre inflation factor", "Spectre inflation quadratic"]
+
+    # (3) the boundary bound of Result 20 against the library's area law
+    n_, G, hbar, c, A = sp.symbols("n G hbar c A", positive=True)
+    e3 = _eq("ghr_boundary_bound", "The bound on a region's entropy by its boundary",
+             "derived: Eq. (44)-(45) of [HRG] counted exactly; set beside the library's Bekenstein-Hawking count",
+             r"\#\{\text{flux configurations at fixed charge}\}=2^{|\partial R|-1}\ \Rightarrow\ S\le(|\partial R|-1)\ln2;"
+             r"%%BR%%\ \ \ln W=\frac{A}{4\ell_P^2}\ \Rightarrow\ \ln 2\ \text{per edge}\iff A_{\rm edge}=4\ln2\,\ell_P^2",
+             "Taking the product of the gauge constraint over a region leaves the boundary link parities as the only free "
+             "bits, with one fixed by the enclosed charge: 2^(n-1) configurations for n cut edges, hence an entropy of at most "
+             "(n-1) ln 2. The count is exact; that the ground states saturate it is the paper's numerical result on the states "
+             "tested, and the bound for the geometric sector rests on its gap assumption. Beside the library's count of states "
+             "of a region, A/(4 l_P^2), one edge carries ln 2 when it has area 4 ln 2 Planck areas. That is a reading of the "
+             "two formulas side by side, not a derivation of the area law and not a claim of the papers; the speculative "
+             "proposal of [HBT] is of this kind and is not tested here.",
+             ["hr-gauging-monotile", "hartshorn-bit-threads", "banks-observers"], kind="derived")
+    check(NAME, "the free boundary bits at fixed charge: even-parity strings of n bits number 2^(n-1)",
+          all(sum(1 for b in range(2**m) if bin(b).count("1") % 2 == 0) == 2**(m - 1) for m in range(1, 9)), eq=e3)
+    check(NAME, "ln 2^(n-1) = (n - 1) ln 2", sp.simplify(sp.expand_log(sp.log(2**(n_ - 1)), force=True) - (n_ - 1) * sp.log(2)) == 0, eq=e3)
+    lP2 = hbar * G / c**3
+    check(NAME, "ln W = c^3 A / (4 G hbar) = ln 2 exactly when A = 4 ln 2 l_P^2",
+          sp.simplify((c**3 * (4 * sp.log(2) * lP2) / (4 * G * hbar)) - sp.log(2)) == 0, eq=e3)
+    BRIDGES[e3.key] = ["Boltzmann entropy", "Bekenstein-Hawking entropy"]
+
+    # (4) mirror and conjugation on the pair (chi4, Phi): Eq. (12)
+    chi, Phi = sp.symbols("chi Phi")
+    R = lambda f: f.subs({chi: -chi, Phi: -Phi}, simultaneous=True)
+    K = lambda f: f.subs({Phi: -Phi}, simultaneous=True)
+    e4 = _eq("ghr_reflections", "Mirror and complex conjugation on handedness and flux",
+             "derived: Eq. (12) of [HRG], computed on the monomials",
+             r"R:(\chi,\Phi)\mapsto(-\chi,-\Phi),\ \ K:(\chi,\Phi)\mapsto(\chi,-\Phi),\ \ RK:(\chi,\Phi)\mapsto(-\chi,\Phi);"
+             r"\quad K(c\,\chi\Phi)=-c\,\chi\Phi",
+             "Two involutions on the pair (the handedness of the tiling, the flux of the quantised theory): the mirror R flips "
+             "both, the complex conjugation K of the tiling basis flips the flux only. Their product flips the handedness only, "
+             "and a term linear in both is odd under K and so absent from a description symmetric under K. If K is read as time "
+             "reversal, the tiling gives a hand and no arrow, which agrees in kind with the paper's own negative on an arrow. "
+             "It is a statement about the symmetry assignments, which are the paper's.",
+             ["hr-gauging-monotile", "kiefer-time"], kind="derived")
+    check(NAME, "R and K are involutions that commute", all(sp.expand(f(f(m)) - m) == 0 for f in (R, K) for m in (chi, Phi, chi * Phi))
+          and sp.expand(R(K(chi * Phi)) - K(R(chi * Phi))) == 0, eq=e4)
+    check(NAME, "R K flips chi and keeps Phi", sp.expand(R(K(chi)) + chi) == 0 and sp.expand(R(K(Phi)) - Phi) == 0, eq=e4)
+    check(NAME, "the product chi Phi is even under R and odd under K", sp.expand(R(chi * Phi) - chi * Phi) == 0
+          and sp.expand(K(chi * Phi) + chi * Phi) == 0, eq=e4)
