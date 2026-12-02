@@ -513,13 +513,26 @@ BOOK_LINKS = {
 }
 
 
+# headings whose full version is an appendix of the book (written by the build tool from equations_by_entry.tex and
+# knowledge_graph.tex)
+BOOK_LINKS_FULL = {"sec:kb": "me:graph", "app:registered": "me:equations", "sec:carcassi": "sec:entry-carcassi"}
+
+
 def book_links(tex: str) -> str:
-    """After each heading whose label is in BOOK_LINKS, add a pointer to the background appendix of the book."""
+    """Pointers that only the book prints: after a heading, to its background appendix and to its full version; and
+    beside each displayed registered equation, to its entry (source, note and the list of checks) in the book."""
     for label, target in BOOK_LINKS.items():
         marker = "\\label{" + label + "}\n"
         if marker in tex:
-            tex = tex.replace(marker, marker + "\\inbook{\\emph{Background: Appendix~\\ref{" + target + "}.} }", 1)
-    return tex
+            more = BOOK_LINKS_FULL.get(label)
+            full = (" \\emph{In full: Appendix~\\ref{" + more + "}.}") if more else ""
+            tex = tex.replace(marker, marker + "\\inbook{\\emph{Background: Appendix~\\ref{" + target + "}.}" + full + " }", 1)
+    for label, more in BOOK_LINKS_FULL.items():
+        marker = "\\label{" + label + "}\n"
+        if label not in BOOK_LINKS and marker in tex:
+            tex = tex.replace(marker, marker + "\\inbook{\\emph{In full: Appendix~\\ref{" + more + "}.} }", 1)
+    return re.sub(r"\n\\begin\{equation\}\\label\{ceq:([^}]*)\}",
+                  lambda m: " \\inbook{\\textit{Entry: Eq.~\\eqref{eq:" + m.group(1) + "}.}}" + m.group(0), tex)
 
 CARCASSI_MODELS = ("carcassi", "carcassi_bridges", "classical_counting", "classical_relativistic", "complex_inner_product", "irreducible_evolution")
 
