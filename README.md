@@ -92,6 +92,15 @@ Paper 20 derives classical time and an arrow from the Wheeler-DeWitt equation, t
 
 In the knowledge base, papers 20-22 are references of the graph; the generated paper (Section 5) ties 22 to the state count of the library's Boltzmann and Bekenstein-Hawking entropies and 21 to the escape speed of the library's Schwarzschild radius, and states that 20 has no equation in the graph. These notes come from the papers' abstracts and the arXiv text as summarised, not from checking them against the derivation.
 
+### Tilings and registers (tiny edition only)
+
+23. B. Hartshorn and T. Romanov, *Gauging the Monotile: Cone-Point Registers, a Gauss Law, and Boundary Bounds on Entanglement*, [viXra:2611.0076](https://ai.vixra.org/abs/2611.0076) (the fork's listing gives the title "...Skein Levels, Phason Ribbons, Chirality, and Area Bounds").
+24. B. Hartshorn, *From Horned Spheres to Hopf Trees: Linking Graphs, Mobius Invariants, and Coxeter Reflection Families*, [viXra:2611.0040](https://ai.vixra.org/abs/2611.0040).
+25. B. Hartshorn and T. Romanov, *The Internal Space and Boundary Growth of the Spectre and Tsiokos's Chair44 Tilings*, [viXra:2610.0060](https://ai.vixra.org/abs/2610.0060).
+26. B. Hartshorn, *Holographic Bit Threads on Aperiodic Joints: A Geometric Origin for the Area Law*, [doi:10.20944/preprints202601.1726.v1](https://doi.org/10.20944/preprints202601.1726.v1).
+
+These are unrefereed works about aperiodic tilings. In the knowledge base they are references of the graph, and Appendix C of the generated paper ties paper 23 to it with four checked statements: the dimensions of its gauge-invariant spaces (recomputed as closed walks on a path, ending at the Catalan number 132), the recursion of its bound on holes in the Spectre tiling (using the library's inflation factor 4 + sqrt 15), the exact count behind its boundary bound next to the library's Bekenstein-Hawking count, and the mirror and conjugation table for handedness and flux. Paper 24 is cited by title only, since its page could not be read; papers 25 and 26 are cited without further checks.
+
 ### How they connect
 
 - **Determinism and reversibility ⇒ unitary evolution.** The complete derivation reaches the Schroedinger equation from irreducibility plus deterministic and reversible evolution. Paper 1 proves the same equivalence in the standard vector-space formalism, under stated background assumptions (affine evolution of mixtures, time independence). Together they approach it from both ends: from physical assumptions to the structure, and from the formalism back to the assumptions.
