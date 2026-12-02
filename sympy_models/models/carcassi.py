@@ -72,6 +72,7 @@ def build_and_verify():
     _knowledge_base_readings()
     _knowledge_base_joins()
     _bridge_to_tilings()
+    _related_work()
 
 
 # --------------------------------------------------------------------------------------------------
@@ -510,3 +511,53 @@ def _bridge_to_tilings():
           sp.simplify(sp.log(chair_volume) - 3 * sp.log(2)) == 0, eq=e)
     check(NAME, "an inflation step with Jacobian 1 would preserve the entropy: ln 1 = 0", sp.log(1) == 0, eq=e)
     BRIDGES[e.key] = ["Entropy under change of variables"]
+
+
+# --------------------------------------------------------------------------------------------------
+def _related_work():
+    """Two checks tying references of the tiny edition to library equations (see the paper, Section 5)."""
+    # [Banks] the number of states of a region: Boltzmann entropy joined with Bekenstein-Hawking entropy
+    G, hbar, c, A, kB = sp.symbols("G hbar c A k_B", positive=True)
+    j = kb.join("Boltzmann entropy", "Bekenstein-Hawking entropy", "entropy")
+    check(NAME, "the library joins 'Boltzmann entropy' and 'Bekenstein-Hawking entropy' on entropy", j is not None)
+    ell2 = hbar * G / c**3                                         # the library's Planck length, squared
+    log_w = c**3 * A / (4 * G * hbar)                              # ln W from k_B ln W = k_B c^3 A / (4 G hbar)
+    import scipy.constants as sc
+    numeric = log_w.subs({G: sc.G, hbar: sc.hbar, c: sc.c, A: 1.0})
+    e = _eq("gcr_state_count", "The number of states of a region",
+            "derived: the library's Boltzmann entropy joined with its Bekenstein-Hawking entropy",
+            r"S=k_B\ln W,\ S=\frac{k_Bc^3A}{4G\hbar}\ \Longrightarrow\ \ln W=\frac{c^3A}{4G\hbar}=\frac{A}{4\ell_P^2}"
+            r"\approx10^{69}\ \text{for}\ A=1\,\mathrm{m}^2",
+            "The graph gives the logarithm of the number of microstates of a region bounded by an area A as A over four "
+            "Planck areas; about 10^69 per square metre. The argument of the paper cited, that a finite detector has "
+            "exponentially fewer accessible states than the region it probes, is about this number; it is not tested here, "
+            "and neither is the claim about type II_1 algebras. The count is the library's semiclassical formula, "
+            "taken as quoted.", ["banks-observers"], kind="derived")
+    check(NAME, "ln W = c^3 A / (4 G hbar) equals A / (4 l_P^2) with the library's Planck length l_P^2 = hbar G / c^3",
+          sp.simplify(log_w - A / (4 * ell2)) == 0, eq=e)
+    check(NAME, "ln W is about 9.6e68 for one square metre, in SI units", 9.5e68 < float(numeric) < 9.7e68, eq=e)
+    if j is not None:
+        for passed in j.verify():
+            check(NAME, passed, True, eq=e)
+    BRIDGES[e.key] = ["Boltzmann entropy", "Bekenstein-Hawking entropy"]
+
+    # [Eroshenko] the escape speed at the Schwarzschild radius is the speed of light
+    M, r = sp.symbols("M r", positive=True)
+    rs = 2 * G * M / c**2
+    j2 = kb.join("Schwarzschild radius", "Escape velocity", "gravitational constant")
+    check(NAME, "the library joins 'Schwarzschild radius' and 'Escape velocity' on the gravitational constant", j2 is not None)
+    e2 = _eq("gcr_horizon_escape", "The escape speed at the horizon",
+             "derived: the library's Schwarzschild radius joined with its escape velocity",
+             r"r_s=\frac{2GM}{c^2},\ v_e=\sqrt{\frac{2GM}{r}}\ \Longrightarrow\ v_e^2\,r=c^2r_s,\quad v_e(r_s)=c",
+             "At the Schwarzschild radius the escape speed of the library's Newtonian formula is the speed of light, so any "
+             "layer leaving the horizon from inside must exceed it; the paper cited takes the layer to move faster than "
+             "light, which it says needs matter violating the energy conditions. This is a statement about the formulas, "
+             "not about the paper's metric, which is not in the graph, and the Newtonian escape velocity is only a "
+             "heuristic at a horizon.", ["eroshenko-warp"], kind="derived")
+    check(NAME, "v_e(r_s) = c for the library's formulas", sp.simplify(sp.sqrt(2 * G * M / rs) - c) == 0, eq=e2)
+    check(NAME, "v_e^2 r = c^2 r_s for every r on the escape-speed curve",
+          sp.simplify((2 * G * M / r) * r - c**2 * rs) == 0, eq=e2)
+    if j2 is not None:
+        for passed in j2.verify():
+            check(NAME, passed, True, eq=e2)
+    BRIDGES[e2.key] = ["Schwarzschild radius", "Escape velocity"]
