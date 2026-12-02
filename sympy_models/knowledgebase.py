@@ -559,7 +559,7 @@ EXTERNAL = {
         tag="HR", entry="spectre-chair44", authors="B. Hartshorn and T. Romanov",
         title="The Internal Space and Boundary Growth of the Spectre and Tsiokos's Chair44 Tilings",
         year=2026, url="https://www.researchsquare.com/article/rs-11516041/v1", doi="10.21203/rs.3.rs-11516041/v1",
-        note="Research Square preprint, 28 Oct 2026.", status="Not peer reviewed."),
+        note="Research Square preprint, 28 Oct 2026; the fork also lists it as viXra:2610.0060 (https://ai.vixra.org/abs/2610.0060, not readable here).", status="Not peer reviewed."),
     "tsiokos-chair44": dict(
         tag="T", entry="spectre-chair44", authors="I. Tsiokos",
         title="A Strongly Aperiodic Monotile in Three Dimensions",

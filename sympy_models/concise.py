@@ -698,6 +698,8 @@ def write(out_dir: Path, eqs) -> list[Path]:
     lines.append("\\section{Registered results}\\label{app:registered}\\label{sec:selected}\n"
                  "The registered models behind the figures of Appendix~\\ref{app:speculation}; each is a sympy expression whose "
                  "checks passed in the full equations document.\n" + sel)
+    hr_tex, _ = cp.hartshorn_romanov_appendix(by_key)
+    lines.append(hr_tex)
     body_text = "\n".join(lines)
     keys = {k.strip() for m in re.findall(r"\\cite\w*\{([^}]*)\}", body_text) for k in m.split(",")}
     unknown = keys - set(kb.references())

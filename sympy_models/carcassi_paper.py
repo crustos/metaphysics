@@ -266,3 +266,52 @@ def appendix_lead() -> str:
         "The chirality repository's decompositions are rebuilt from the Cartan matrix and tied to the $16$, to "
         "$\\sin^2\\theta_W=3/8$ and to a dimension count for generations (Sections~\\ref{sec:chirality} and "
         "\\ref{sec:explore}).\n")
+
+
+def hartshorn_romanov_appendix(by_key) -> tuple[str, set[str]]:
+    """Appendix C: what the later Hartshorn and Romanov works share with the graph, one checked statement each."""
+    def show(key):
+        eq = by_key[key]
+        n = len(eq.verified)
+        return (f"\\noindent {esc(eq.title)}{cite(eq.cites)} \\textit{{({n} check{'s' if n != 1 else ''}).}}\n"
+                f"\\begin{{equation}}\\label{{ceq:{eq.key}}}\n  {eq.latex(multiline=True)}\n\\end{{equation}}\n")
+    tex = (
+        "\\section{Connections to later works of Hartshorn and Romanov}\\label{app:hr}\n"
+        "Four later works by the authors of Appendix~\\ref{app:speculation} touch the graph. This appendix says which "
+        "parts of them it uses and how far each is checked. What it checks is arithmetic and algebra taken from them; "
+        "it does not test their physical claims, and none of them is peer reviewed. Of the four, the "
+        "paper ``Gauging the Monotile''~\\cite{hr-gauging-monotile} was read in full as a PDF; the page of "
+        "the Spectre and Chair44 paper~\\cite{hartshorn-romanov} and the page of the Hopf-tree paper~\\cite{hartshorn-hopf-trees} "
+        "could not be fetched when this was written, so the latter is cited by its title alone and the former only for "
+        "what the graph already held; the bit-thread paper~\\cite{hartshorn-bit-threads} was read as an abstract page only.\n\n"
+        "\\paragraph{Cone-point registers.} In the model of~\\cite{hr-gauging-monotile} the tilings of a sphere form a "
+        "register of one bit per cone point; twelve bits, read as spin-$\\tfrac12$ punctures and made gauge invariant, give "
+        "a family of spaces whose dimensions the paper lists. The graph recomputes them from the fusion rule, and the limit "
+        "is a Catalan number. The information of a finite register is a logarithm of such a dimension, the finite "
+        "counterpart of the entropy law of Section~\\ref{sec:carcassi-info}; the two are related by a reading, not by a "
+        "derivation, because a register has no measure on a phase space.\n"
+        + show("ghr_levels") + "\n"
+        "\\paragraph{The inflation factor and a bound on holes.} The paper bounds the radius of a hole that could be filled in "
+        "two ways in a Spectre tiling by a recursion in the length factor, whose square is the area factor "
+        "$4+\\sqrt{15}$ of the library. The graph checks the recursion's fixed point and its tie to the library's quadratic. "
+        "The number that matters, that a hole of that radius has one filling, is the paper's search and is not checked "
+        "here; the entropy cost of an inflation step is the correspondence of Section~\\ref{sec:tilings}.\n"
+        + show("ghr_hole_radius") + "\n"
+        "\\paragraph{Boundary bounds.} The paper's gauge constraint leaves the parities of the cut edges as the only free "
+        "bits of a region, one fixed by the enclosed charge. The count is exact. Set beside the library's state count of a "
+        "region (Section~\\ref{sec:related}), it gives an area of $4\\ln 2$ Planck areas per cut edge as the value at which "
+        "the two counts agree. This is a remark about two formulas. The proposal that the area law has a geometric origin "
+        "in bit threads on the joints of an aperiodic tiling~\\cite{hartshorn-bit-threads} is of the same kind and is a "
+        "hypothesis; it is not tested.\n"
+        + show("ghr_boundary_bound") + "\n"
+        "\\paragraph{Hand and arrow.} The paper separates the handedness of the tiling from the handedness of the quantised "
+        "flux by two involutions, and concludes that, if conjugation is time reversal, the tiling supplies a hand and no "
+        "arrow; its own search for an arrow is negative. That sits beside the proposals of the tiny edition about time, "
+        "among them an arrow from growing entanglement~\\cite{kiefer-time}, which assumes a boundary condition; neither "
+        "supplies an arrow to the other.\n"
+        + show("ghr_reflections") + "\n"
+        "\\paragraph{What is not connected.} The Hopf-tree paper concerns linking graphs and Coxeter reflection families; "
+        "the graph has no equation for it, and none is added without reading it. The works of Section~\\ref{sec:related} "
+        "are context for the derivation, and the connections above are to the graph, through the state count and the "
+        "entropy law; no proposition of Carcassi's derivation is used or tested by them.\n")
+    return tex, {"hr-gauging-monotile", "hartshorn-romanov", "hartshorn-hopf-trees", "hartshorn-bit-threads", "kiefer-time"}

@@ -197,6 +197,31 @@ REFERENCES.update({
         status="Cited in the tiny edition of the derivation."),
 })
 
+# the Hartshorn-Romanov works tied to the graph in Appendix C of the concise paper (see models/carcassi.py)
+REFERENCES.update({
+    "hr-gauging-monotile": dict(
+        tag="HRG", entry="spectre-chair44", authors="B. Hartshorn and T. Romanov",
+        title="Gauging the Monotile: Cone-Point Registers, a Gauss Law, and Boundary Bounds on Entanglement",
+        year=2026, url="https://ai.vixra.org/abs/2611.0076",
+        note="viXra:2611.0076, version of 2 December 2026 (the PDF read here); the listing of the fork gives the title "
+             "'Gauging the Monotile: Cone-Point Registers, Skein Levels, Phason Ribbons, Chirality, and Area Bounds'. "
+             "Every result carries a label (Exact, Numeric, Negative, Definition, Argument); the paper says it does not derive the Einstein equations.",
+        status="Not peer reviewed; read from the PDF, the abstract page could not be fetched."),
+    "hartshorn-hopf-trees": dict(
+        tag="HHT", entry="spectre-chair44", authors="B. Hartshorn",
+        title="From Horned Spheres to Hopf Trees: Linking Graphs, Mobius Invariants, and Coxeter Reflection Families",
+        year=2026, url="https://ai.vixra.org/abs/2611.0040",
+        note="viXra:2611.0040. Cited by title only: the page could not be read, and nothing of its content is used.",
+        status="Not peer reviewed; not read."),
+    "hartshorn-bit-threads": dict(
+        tag="HBT", entry="spectre-chair44", authors="B. Hartshorn",
+        title="Holographic Bit Threads on Aperiodic Joints: A Geometric Origin for the Area Law",
+        year=2025, url="https://doi.org/10.20944/preprints202601.1726.v1", doi="10.20944/preprints202601.1726.v1",
+        note="Preprints.org, preprints202601.1726.v1. A speculative framework in which the area law is proposed to follow from "
+             "bit threads on the joints of an aperiodic tiling; its claims are not separated from its hypotheses.",
+        status="Not peer reviewed; abstract page read, not checked."),
+})
+
 REPOSITORY = {
     "authors": "Gabriele Carcassi and co-authors, collected by brentharts", "tag": "physics",
     "title": "physics: the papers and notes of Gabriele Carcassi",
