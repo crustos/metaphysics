@@ -8,7 +8,7 @@
 \usepackage{graphicx}
 \usepackage{placeins}
 \usepackage{xcolor}
-\usepackage{booktabs}
+\usepackage{booktabs,longtable}
 \usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 \usepackage{orcidlink}
 \urlstyle{same}
@@ -17,5 +17,9 @@
 \allowdisplaybreaks
 \graphicspath{{../sympy_models/}}
 \newcommand{\inbook}[1]{#1}
+% the full entries of the registered equations list their checks when this is true
+\newif\ifchecks
+\checkstrue
+\setcounter{tocdepth}{2}
 % a boxed pointer from a background appendix to the place where a statement is checked
 \newcommand{\checked}[1]{\textsf{\small[checked: #1]}}
