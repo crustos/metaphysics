@@ -4,7 +4,8 @@
 The book is one LaTeX document made of three kinds of source, so that each part can refer to the others:
 
     generated   sympy_models/build/concise_body.tex     the knowledge-base paper (run by sympy_models/export.py)
-    primer      book/micro_primer.tex                   Section 1
+    context     book/micro_philosophy.tex               Section 1, philosophical connections
+    primer      book/micro_primer.tex                   Section 2
     background  book/micro_monotile.tex and the micro_*.tex files next to Carcassi's chapters
 
 Steps:
@@ -36,6 +37,7 @@ BUILD = KB_DIR / "build"
 BOOK_TEX = "micro_book.tex"
 MICRO = [
     BOOK_DIR / "micro_primer.tex",
+    BOOK_DIR / "micro_philosophy.tex",
     BOOK_DIR / "micro_monotile.tex",
     ROOT / "2015CompleteDerivation" / "micro_completeDerivation.tex",
     ROOT / "2017HamiltonianInformation" / "micro_hamiltonianInformation.tex",
@@ -44,7 +46,7 @@ MICRO = [
     ROOT / "2018FluidDynamicsQuantumNotes" / "micro_notes.tex",
 ]
 GENERATED_PREFIXES = ("sec:", "ceq:", "app:", "fig:", "eq:", "kbeq:", "kbq:", "tab:", "me:")
-MICRO_PREFIXES = ("mp:", "mm:", "mc:")
+MICRO_PREFIXES = ("mp:", "mf:", "mm:", "mc:")
 
 LABEL = re.compile(r"\\label\{([^}]*)\}")
 REF = re.compile(r"\\(?:eq)?ref\{([^}]*)\}")
@@ -120,7 +122,7 @@ def write_equations(body: Path) -> tuple[Path, int, list[str]]:
         taken |= set(scan(p)[0])
     parts = [(BUILD / "equations_summary.tex").read_text(encoding="utf-8"),
              demote((BUILD / "equations_by_entry.tex").read_text(encoding="utf-8")),
-             GRAPH_INTRO, demote((BUILD / "knowledge_graph.tex").read_text(encoding="utf-8"))]
+             GRAPH_INTRO, demote((BUILD / "knowledge_graph.tex").read_text(encoding="utf-8")).replace("\\appendix\n", "")]
     tex = EQUATIONS_INTRO + "\n".join(parts)
     renamed = sorted(set(LABEL.findall(tex)) & taken)
     for lab in renamed:                                   # e.g. sec:kb, used by the body for its own section
