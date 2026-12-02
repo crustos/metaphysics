@@ -9,8 +9,9 @@ The book is one LaTeX document made of three kinds of source, so that each part 
 
 Steps:
     1. run sympy_models/export.py, which checks every model and writes the generated body (skip with --no-models);
-    2. collect every citation key of the generated body and of the micro files, and write the bibliography from the
-       knowledge base (sympy_models/build/micro_bibliography.tex); an unknown key stops the build;
+    2. assemble the two full appendices (sympy_models/build/micro_equations.tex) from the fragments of the equations
+       document, giving each entry the number under which the body shows it; collect every citation key of the book
+       and write the bibliography from the knowledge base (micro_bibliography.tex); an unknown key stops the build;
     3. check the cross-references before compiling: every \\ref in a micro file must name a label that exists, and
        every background appendix must be referred to from the generated body and refer back to it;
     4. compile book/micro_book.tex with latexmk and report undefined references, if any.
@@ -42,7 +43,7 @@ MICRO = [
     ROOT / "2015FieldTheory" / "micro_fieldTheory.tex",
     ROOT / "2018FluidDynamicsQuantumNotes" / "micro_notes.tex",
 ]
-GENERATED_PREFIXES = ("sec:", "ceq:", "app:", "fig:", "eq:")
+GENERATED_PREFIXES = ("sec:", "ceq:", "app:", "fig:", "eq:", "kbeq:", "kbq:", "tab:", "me:")
 MICRO_PREFIXES = ("mp:", "mm:", "mc:")
 
 LABEL = re.compile(r"\\label\{([^}]*)\}")
@@ -83,13 +84,75 @@ def write_bibliography(keys) -> list[str]:
     return []
 
 
+EQUATIONS_INTRO = r"""
+\section{The registered equations, in full}\label{me:equations}
+\emph{Generated. The entries behind the displays of Sections~\ref{sec:carcassi} to~\ref{sec:related} and
+Appendices~\ref{app:speculation} to~\ref{app:hr}.} Every registered equation is listed here, grouped by the entry of
+the knowledge base it belongs to, with its source, a note that says what it does not claim, and the checks that passed
+in this build. An equation that the body displays carries a line giving its number there. Every equation has a source
+kind: \textsc{paper} (transcribed from a manuscript or from a chapter of the book, with the place given),
+\textsc{repo-doc} (quoted from a repository's notes and not re-read from a paper), \textsc{textbook} (standard
+background), \textsc{derived} (obtained by sympy from other registered equations, including the joins of the graph),
+and \textsc{knowledge-base} (quoted from the library and cross-checked against a model). The checks test that the
+stated formulas are consistent with one another and, where noted, against an independent computation; they do not
+re-prove a theorem.
+
+"""
+GRAPH_INTRO = r"""
+\clearpage
+\section{The knowledge graph, in full}\label{me:graph}
+\emph{Generated. The graph that Section~\ref{sec:kb} describes: its statistics, the readings of the library equations
+(which quantity each letter denotes), and the physical quantities.}
+
+"""
+
+
+def demote(text: str) -> str:
+    text = text.replace("\\subsection*{", "\\subsubsection*{").replace("\\subsection{", "\\subsubsection{")
+    return text.replace("\\section*{", "\\subsection*{").replace("\\section{", "\\subsection{")
+
+
+def write_equations(body: Path) -> tuple[Path, int, list[str]]:
+    """Assemble build/micro_equations.tex from the fragments of the equations document: demote the headings, rename
+    labels that the rest of the book already uses, and add to each entry the number under which the body shows it."""
+    taken = set(scan(body)[0])
+    for p in MICRO + [BOOK_DIR / BOOK_TEX]:
+        taken |= set(scan(p)[0])
+    parts = [(BUILD / "equations_summary.tex").read_text(encoding="utf-8"),
+             demote((BUILD / "equations_by_entry.tex").read_text(encoding="utf-8")),
+             GRAPH_INTRO, demote((BUILD / "knowledge_graph.tex").read_text(encoding="utf-8"))]
+    tex = EQUATIONS_INTRO + "\n".join(parts)
+    renamed = sorted(set(LABEL.findall(tex)) & taken)
+    for lab in renamed:                                   # e.g. sec:kb, used by the body for its own section
+        new = "me:" + lab.replace(":", "-")
+        tex = re.sub(r"(\\(?:label|ref|eqref|hyperref\[)\{?)" + re.escape(lab) + r"(\}|\])", lambda m: m.group(1) + new + m.group(2), tex)
+        tex = tex.replace("\\hyperref[" + lab + "]", "\\hyperref[" + new + "]")
+    shown = {lab[4:] for lab in taken if lab.startswith("ceq:")}
+    count = 0
+
+    def back(m):
+        nonlocal count
+        if m.group(2) not in shown:
+            return m.group(0)
+        count += 1
+        return m.group(0) + "\\noindent{\\footnotesize\\textit{Shown in the body as Eq.~\\eqref{ceq:" + m.group(2) + "}.}}\\par\n"
+    tex = re.sub(r"(\\begin\{equation\}\\label\{eq:([^}]*)\}.*?\\end\{equation\}\n)", back, tex, flags=re.S)
+    out = BUILD / "micro_equations.tex"
+    out.write_text("% Assembled by tools/build_book_hartshorn_romanov.py from equations_summary.tex, equations_by_entry.tex and\n"
+                   "% knowledge_graph.tex. Do not edit by hand.\n" + tex, encoding="utf-8")
+    return out, count, renamed
+
+
 def cross_reference_report(body: Path) -> tuple[list[str], str]:
     """Problems (a list, empty if none) and a short report of how the parts refer to each other."""
     problems = []
     b_labels, b_refs, b_cites = scan(body)
     master_labels, master_refs, _ = scan(BOOK_DIR / BOOK_TEX)
     micro = {p: scan(p) for p in MICRO}
-    all_labels = set(b_labels) | set(master_labels)
+    e_labels, e_refs, _ = scan(BUILD / "micro_equations.tex")
+    all_labels = set(b_labels) | set(master_labels) | set(e_labels)
+    for r in sorted({r for r in b_refs if r not in all_labels and not r.startswith(MICRO_PREFIXES)}):
+        problems.append(f"generated body: \\ref{{{r}}} has no label")
     for labels, _, _ in micro.values():
         all_labels |= set(labels)
     seen = {}
@@ -101,6 +164,9 @@ def cross_reference_report(body: Path) -> tuple[list[str], str]:
     lines = []
     into_micro = [r for r in b_refs if r.startswith(MICRO_PREFIXES)]
     lines.append(f"  generated body -> background: {len(into_micro)} references to {len(set(into_micro))} labels")
+    to_entries = [r for r in b_refs if r in set(e_labels)]
+    from_entries = [r for r in e_refs if r in set(b_labels)]
+    lines.append(f"  generated body -> full entries: {len(to_entries)};  full entries -> generated body: {len(from_entries)}")
     for p, (labels, refs, cites) in micro.items():
         missing = sorted({r for r in refs if r not in all_labels})
         for r in missing:
@@ -141,8 +207,10 @@ def main() -> int:
         print(f"error: {body} not found; run without --no-models.", file=sys.stderr)
         return 1
 
-    print("[2/4] bibliography from the knowledge base")
-    keys = set(scan(body)[2])
+    print("[2/4] full entries and bibliography from the knowledge base")
+    eq_file, n_back, renamed = write_equations(body)
+    print(f"  {eq_file.name}: {n_back} entries point back to the body; labels renamed: {renamed or 'none'}")
+    keys = set(scan(body)[2]) | set(scan(eq_file)[2])
     for p in MICRO + [BOOK_DIR / BOOK_TEX]:
         keys |= set(scan(p)[2])
     unknown = write_bibliography(keys)
