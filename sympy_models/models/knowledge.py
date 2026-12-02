@@ -27,6 +27,8 @@ import knowledgebase as kb
 from eqlib import Equation, check, register
 
 NAME = "knowledge"
+# models that export BRIDGES (registered key -> knowledge-base equations); each must sort before this module
+BRIDGE_MODELS = ("carcassi", "carcassi_bridges", "classical_counting", "classical_relativistic", "complex_inner_product", "gauging_monotile", "irreducible_evolution")
 
 # Pivots whose joins are registered as equations: the repository's themes, statistical mechanics,
 # lattice scaling and running couplings. The library yields many more joins (kb.all_joins()); the
@@ -330,14 +332,15 @@ def build_and_verify():
             for n in names:
                 g.link(kb.MODELS, node, kb.equation(n).node, "cross-checked in models/knowledge.py")
 
-    # Carcassi's equations (models/carcassi.py), registered before this model runs
+    # bridges of the models registered before this one (they sort before "knowledge")
     import importlib
-    carcassi = importlib.import_module("models.carcassi")
-    for key, names in carcassi.BRIDGES.items():
-        if g.get("registered", key) is None:
-            node = g.add(kb.Node("registered", key, key))
-            for n in names:
-                g.link(kb.MODELS, node, kb.equation(n).node, "cross-checked in models/carcassi.py")
+    for modname in BRIDGE_MODELS:
+        mod = importlib.import_module(f"models.{modname}")
+        for key, names in mod.BRIDGES.items():
+            if g.get("registered", key) is None:
+                node = g.add(kb.Node("registered", key, key))
+                for n in names:
+                    g.link(kb.MODELS, node, kb.equation(n).node, f"cross-checked in models/{modname}.py")
 
     # ---- 3. compositions ---------------------------------------------------------------------
     joins = kb.all_joins()
