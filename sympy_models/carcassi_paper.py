@@ -27,12 +27,13 @@ def introduction() -> str:
         "two equations may be joined only on a quantity both declare, with sympy doing the algebra. The graph holds "
         "\\nEq{} equations over \\nQty{} quantities and yields \\nJoins{} verified pairwise joins. It was built for "
         "geometry and gauge theory; Section~\\ref{sec:kb} describes it.\n\n"
-        "What is new here is the extension to Carcassi's work. Nine of his equations are added to the graph with "
+        "What is new here is the extension to Carcassi's work. The graph gains \\nKbCarcassi{} of his equations with "
         "their readings, and \\nCarcassiEq{} statements from the notes are registered as sympy models with "
         "\\nCarcassiChecks{} checks (Section~\\ref{sec:carcassi}). The checks reproduce the computations of the notes "
         "and in a few places disagree with them in small ways, which are listed with the results: a sign in the "
         "expansion of the Euler--Lagrange equation, an exchange of derivatives, an index, and, in the note on boosts, "
-        "a sign convention that accounts for the passage the source marks as unfinished. One bridge to the "
+        "a sign convention that accounts for the passage the source marks as unfinished. The concrete steps of the "
+        "derivation itself are checked in low dimension, classical and quantum. One bridge to the "
         "tilings is drawn and labelled as a correspondence (Section~\\ref{sec:tilings}), and three recent references of "
         "the tiny edition are tied to the graph where they touch an equation (Section~\\ref{sec:related}). The earlier exploratory "
         "material of the knowledge base, on the golden hat, the Yang--Mills scaling chain and $E_8$, is kept as "
@@ -141,9 +142,66 @@ def carcassi_sections(by_key, registry) -> tuple[str, set[str]]:
               "equal $s$, which is what the note's subscript $\\perp$ says.",
               ["gcf_spin_brackets", "gcf_energy_momentum", "gcf_gradient_of_s"]),
 
+        group("Relativistic mechanics and kinematics", "sec:carcassi-relativistic",
+              "The classical half of the derivation ends with time-dependent evolution on an extended phase space and, "
+              "under the assumption of kinematic equivalence, with massive particles under potential forces"
+              "~\\cite{carcassi-derivation}. Its propositions are not checked; its formulas are, in one or two space "
+              "dimensions. The four equations of the invariant Hamiltonian are Hamilton's equations with $(t,-E)$ as a "
+              "conjugate pair, and their flow preserves the two-form. The form $\\lambda(H-E)$ gives the standard equations "
+              "on the constraint, where the derivatives of $\\lambda$ drop out; as printed, with $-\\mathcal h(t)$, its "
+              "constraint is $E=H-\\mathcal h$ where the paper writes $E=H+\\mathcal h$, a sign in a function the paper sets "
+              "to zero. For the free particle $\\lambda$ is the Lorentz factor, so the parameter is proper time. The "
+              "extended Hamiltonian has the inverse metric over $m$ as its Hessian in the momenta: non-degenerate, which is "
+              "what the Legendre transform needs, but indefinite, so it is not convex as the paper says; the time-independent "
+              "Hamiltonian is. The brackets of the kinetic momenta are the field tensor, Hamilton's equations give the "
+              "Lorentz force, and reflecting the parameter and the space-time point together maps solutions to solutions "
+              "of the reflected field, the classical counterpart of the CPT theorem described in the paper.",
+              ["crl_invariant_equations", "crl_lambda_form", "crl_free_particle", "crl_extended_hamiltonian",
+               "crl_kinematic_brackets", "crl_antistates", "crl_time_independent"]),
+
+        group("Counting labels and the classical uncertainty relation", "sec:carcassi-counting",
+              "The derivation opens with its argument in miniature, as a count of labels, and before the quantum part it "
+              "derives an uncertainty relation for classical distributions~\\cite{carcassi-derivation}. The count is "
+              "checked in a finite case and in its continuous form: preserving the area is the vanishing of a curl, which "
+              "gives Hamilton's equations, and the paper's example in coordinates that are not conjugate is as printed. "
+              "For the uncertainty relation the Gaussian has the entropy printed and satisfies the paper's stationarity "
+              "condition; a uniform distribution and a sheared Gaussian of the same entropy lie above the bound, and since "
+              "free evolution is such a shear, a distribution that starts on the bound leaves it while its entropy stays "
+              "the same. The bound equals $\\hbar/2$ for the entropy $1+\\ln(\\pi\\hbar)$.",
+              ["ccl_labels", "ccl_area_hamilton", "ccl_example", "ccl_two_degrees", "ccl_uncertainty"]),
+
+        group("The complex inner product", "sec:carcassi-inner",
+              "The quantum half of the derivation builds the state space of an irreducible material: a complex vector "
+              "space with an inner product~\\cite{carcassi-derivation}. Its propositions are not checked. Its concrete steps "
+              "are, together with a reference card on the product of two complex numbers~\\cite{carcassi-card}. The card's "
+              "identity and its two area constructions hold; the quarter-turn in its figure for the real part is "
+              "counterclockwise, where the label reads $-90^\\circ$. The relabelling of fragments $C=aA+bB$, $D=-bA+aB$ is "
+              "the only orientation-preserving linear map from a square to a square, and it composes as complex numbers "
+              "multiply. Two things come out of computing with the uniform labels of the paper. The pair $(C,D)$ is "
+              "uniform on a turned square, but each of $C$ and $D$ alone is not uniform unless $ab=0$, so the paper's "
+              "``uniform distributions $(C,D)$'' holds for the pair. And the variance law and the interference law, which "
+              "the paper calls formally identical, are one statement in its model: the correlation coefficient of the "
+              "labels is the cosine of the phase difference. On $\\mathbb{C}^2$ the real part of the inner product is a "
+              "metric, the imaginary part a symplectic form, and a map preserving both is unitary.",
+              ["cip_card", "cip_relabelling", "cip_relabelled_labels", "cip_interference", "cip_three_structures",
+               "cip_entropy"]),
+
+        group("Unitary evolution", "sec:carcassi-quantum",
+              "The derivation concludes that deterministic and reversible evolution of an irreducible material is "
+              "unitary and obeys the Schr\\\"odinger equation, and sketches the time-dependent case, which ends at the "
+              "Klein--Gordon equation~\\cite{carcassi-derivation}. In two complex dimensions the Schr\\\"odinger equation "
+              "is Hamilton's equations for the expectation of the Hamiltonian, so the classical statement (a symplectic "
+              "form is preserved) and the quantum one (an inner product is preserved) are the same equations there, the "
+              "quantum flow preserving a metric as well. The invariant Hamiltonian of the sketch is checked in one "
+              "space and one time dimension with the paper's metric: the printed equation and the metric agree, and the "
+              "momentum conjugate to time is minus the energy, the convention that the boost note was found to need "
+              "(Section~\\ref{sec:carcassi-boosts}).",
+              ["qev_projection", "qev_schroedinger_hamilton", "qev_joining_states", "qev_invariant_hamiltonian"]),
+
         group("Joins in the graph", "sec:carcassi-joins",
-              "Nine of the equations above are in the graph with readings, with one change of letter: the speed of a "
-              "boost is $w$, so that it is never read as a particle's speed. Each is substituted with the values of "
+              "Eleven equations of the book are in the graph with readings; nine are substituted here and two, the "
+              "interference of amounts and the energy-momentum relation, in the two subsections above. One letter is changed: the speed of a "
+              "boost is $w$, so that it is never read as a particle's speed. Each of the nine is substituted with the values of "
               "one worked case of the model, which checks the readings against the computation. Three joins are "
               "registered with their algebra. Joining the density law and the entropy law on the Jacobian writes the "
               "entropy shift in terms of the ratio of the two densities; joining the Madelung velocity and the "
@@ -218,11 +276,15 @@ def conclusion() -> str:
         "in the notes' algebra (a sign and an exchange of derivatives in the Lagrangian note, an index in the field "
         "notes, a missing plus in the fluid notes, and, in the boost note, a convention for the energy that accounts for the "
         "form not being preserved, and a last line that is an unfinished version of the computed defect). The "
-        "conclusions of the notes are not changed by them. The propositions of the "
+        "conclusions of the notes are not changed by them. The concrete steps of the derivation itself are now checked "
+        "as well, from the counting of labels to the Klein--Gordon equation, and they hold, with four remarks that "
+        "change no conclusion: a sign in an arbitrary function of the invariant Hamiltonian; the extended Hamiltonian "
+        "is non-degenerate in the momenta and not convex; the relabelled fragment labels are uniform as a pair and not "
+        "one at a time; and a label in the figure of the reference card. The propositions of the "
         "derivation, which are the book's centre, are untouched: they concern structure, and a computer algebra "
         "system checks numbers and identities.\n\n"
-        "Three things would extend the work. The derivation's concrete content, the examples that follow its "
-        "propositions, could be added to the graph in the same way. The book's own graph, built from its LaTeX "
+        "Three things would extend the work. The checks of the derivation are in low dimension, one or two degrees "
+        "of freedom and two complex dimensions, and could be repeated in general dimension. The book's own graph, built from its LaTeX "
         "by \\texttt{tools/book\\_graph.py}, could be joined to this one, so that a proposition of the book points to "
         "the equations that illustrate it. And the correspondence of Section~\\ref{sec:tilings} could be tested "
         "against a model in which the inflation is a map of a phase space and the Jacobian is a bracket, which a "
@@ -297,6 +359,19 @@ def hartshorn_romanov_appendix(by_key) -> tuple[str, set[str]]:
         "The number that matters, that a hole of that radius has one filling, is the paper's search and is not checked "
         "here; the entropy cost of an inflation step is the correspondence of Section~\\ref{sec:tilings}.\n"
         + show("ghr_hole_radius") + "\n"
+        "\\paragraph{Pair counts and loop values.} Two further statements of the paper tie to numbers already in the "
+        "graph. The recurrence of its pair counts has the Spectre quadratic of the library as one factor and, as "
+        "another, the quadratic of $\\varphi^3$, the cube of the number whose fourth power is the hat's inflation factor "
+        "(Section~\\ref{sec:hat}); the six printed counts test the recurrence once. The loop value of the level-$k$ "
+        "quantisation is the largest eigenvalue of the path whose walks were counted above, and at level~3 it is the "
+        "golden ratio.\n"
+        + show("ghr_pair_recurrence") + "\n" + show("ghr_loop_values") + "\n"
+        "\\paragraph{The tile and the register.} Two statements are background for the others, and the companion "
+        "repository~\\cite{spectre-monotile-py} is their source. The tile is a polygon of fourteen edges with one flat "
+        "vertex, whose position is the bit of the paper; its area is a quadratic form in the two edge lengths. On a "
+        "closed surface the tilings are a register of one bit per cone point, and the count of vertices, projected on "
+        "the rotation-invariant states, is a Heisenberg coupling, which is checked here on the tetrahedron.\n"
+        + show("ghr_tile") + "\n" + show("ghr_register") + "\n"
         "\\paragraph{Boundary bounds.} The paper's gauge constraint leaves the parities of the cut edges as the only free "
         "bits of a region, one fixed by the enclosed charge. The count is exact. Set beside the library's state count of a "
         "region (Section~\\ref{sec:related}), it gives an area of $4\\ln 2$ Planck areas per cut edge as the value at which "
@@ -314,4 +389,4 @@ def hartshorn_romanov_appendix(by_key) -> tuple[str, set[str]]:
         "the graph has no equation for it, and none is added without reading it. The works of Section~\\ref{sec:related} "
         "are context for the derivation, and the connections above are to the graph, through the state count and the "
         "entropy law; no proposition of Carcassi's derivation is used or tested by them.\n")
-    return tex, {"hr-gauging-monotile", "hartshorn-romanov", "hartshorn-hopf-trees", "hartshorn-bit-threads", "kiefer-time"}
+    return tex, {"hr-gauging-monotile", "hartshorn-romanov", "hartshorn-hopf-trees", "hartshorn-bit-threads", "kiefer-time", "spectre-monotile-py"}

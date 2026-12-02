@@ -48,6 +48,12 @@ QUANTITIES = [
     ("generalised force", "M L T^-2", "The derivative of the Lagrangian with respect to the coordinate, dL/dq.",
      "Generalized_forces"),
     ("velocity coupling", "M T^-1", "The mixed derivative of the Lagrangian, d2L/dq dv.", "Lagrangian_mechanics"),
+    ("amount of material", "1",
+     "The squared modulus of a state of an irreducible material in Carcassi's derivation: the area over which the labels "
+     "of its fragment configurations are spread. It is 1 for a quantum particle.", "Wave_function"),
+    ("correlation angle", "1",
+     "The difference of the phases of two states, which the derivation reads as the angle whose cosine is the "
+     "correlation of their fragment labels.", "Phase_factor"),
 ]
 
 # (name, field, latex, source, wikipedia slug, blurb)
@@ -98,6 +104,17 @@ EQUATIONS = [
      "Euler%E2%80%93Lagrange_equation",
      "The Euler-Lagrange equation for one degree of freedom, written as an equation in the acceleration a: K is "
      "d2L/dv2, G is dL/dq and B is d2L/dq dv. It determines a only when K does not vanish."),
+    ("Interference of amounts", "Quantum mechanics", r"N = N_1 + N_2 + 2 \sqrt{N_1 N_2} \cos\theta",
+     REPO + "2015CompleteDerivation/tiny_completeDerivation.tex, equation (cd:eqn:correlation_state)",
+     "Wave_interference",
+     "The squared modulus of a sum of two states with the same wave function: the amounts add, with a term in the "
+     "cosine of the difference of their phases. It has the form of the law for the variance of a sum of two random "
+     "variables, with the cosine in the place of the correlation coefficient."),
+    ("Energy-momentum relation", "Relativity", r"E^{2} = p^{2} c^{2} + m^{2} c^{4}",
+     REPO + "2015CompleteDerivation/tiny_completeDerivation.tex, the free invariant Hamiltonian (Klein-Gordon) on a plane wave",
+     "Energy%E2%80%93momentum_relation",
+     "The constraint that the invariant Hamiltonian of a free particle vanishes, read on a plane wave of energy E and "
+     "momentum p. It is the statement that the four-velocity has the norm of the speed of light."),
 ]
 
 READINGS = {
@@ -115,6 +132,9 @@ READINGS = {
     "Unit spin vector": {"s_x": "spin variable", "s_y": "spin variable", "s_z": "spin variable"},
     "Lagrangian acceleration": {"K": "kinetic Hessian", "a": "acceleration", "G": "generalised force",
                                 "B": "velocity coupling", "v": "speed"},
+    "Interference of amounts": {"N": "amount of material", "N_1": "amount of material", "N_2": "amount of material",
+                                "theta": "correlation angle"},
+    "Energy-momentum relation": {"E": "energy", "p": "momentum", "c": "speed of light", "m": "mass"},
 }
 
 LINKS = [
@@ -129,6 +149,13 @@ LINKS = [
      "one degree of freedom, expanded with the chain rule"),
     ("Galilean shift of the Hamiltonian", "FIELD", "Time-unit change of the Hamiltonian",
      "two changes of coordinates under which the Hamiltonian is not invariant"),
+    ("Energy-momentum relation", "FIELD", "Klein-Gordon equation",
+     "the Klein-Gordon equation on a plane wave is the energy-momentum relation"),
+    ("Mass-energy equivalence", "SPECIALISES", "Energy-momentum relation", "at zero momentum the energy is m c^2"),
+    ("Interference of amounts", "FIELD", "Schrodinger equation (time-dependent)",
+     "the linearity of the equation is what lets amounts interfere"),
+    ("Entropy under change of variables", "FIELD", "Shannon entropy",
+     "the entropy of a density over a continuous variable and of a discrete distribution"),
 ]
 
 # the manuscripts and notes themselves, as references (kind "article" in the bibliography)
@@ -165,6 +192,11 @@ REFERENCES = {
         title="Fluid Dynamics Quantum Notes",
         year=2018, url="https://github.com/brentharts/physics/tree/master/2018FluidDynamicsQuantumNotes",
         note="Notes, 12 December 2018.", status="Notes as kept in the repository."),
+    "carcassi-card": dict(
+        tag="GCC", entry=ENTRY, authors="G. Carcassi",
+        title="Complex inner product (reference card)",
+        year=2015, url="https://github.com/brentharts/physics/blob/master/ReferenceCards/ComplexInnerProduct.tex",
+        note="Reference card, copyright 2015.", status="Card as kept in the repository."),
     "carcassi-reverse-physics": dict(
         tag="GCR", entry=ENTRY, authors="G. Carcassi and C. A. Aidala",
         title="Reverse Physics: From Laws to Physical Assumptions",
@@ -172,7 +204,7 @@ REFERENCES = {
         note="Foundations of Physics; arXiv:2111.09107.", status="Published."),
 }
 
-# works cited in the tiny edition of the derivation that the graph ties to (see models/carcassi.py)
+# works cited in the tiny edition of the derivation that the graph ties to (see models/carcassi_bridges.py)
 REFERENCES.update({
     "kiefer-time": dict(
         tag="KCT", entry=ENTRY, authors="C. Kiefer, L. Chataignier and M. Tyagi",
@@ -197,7 +229,7 @@ REFERENCES.update({
         status="Cited in the tiny edition of the derivation."),
 })
 
-# the Hartshorn-Romanov works tied to the graph in Appendix C of the concise paper (see models/carcassi.py)
+# the Hartshorn-Romanov works tied to the graph in Appendix C of the concise paper (see models/gauging_monotile.py)
 REFERENCES.update({
     "hr-gauging-monotile": dict(
         tag="HRG", entry="spectre-chair44", authors="B. Hartshorn and T. Romanov",
@@ -207,6 +239,29 @@ REFERENCES.update({
              "'Gauging the Monotile: Cone-Point Registers, Skein Levels, Phason Ribbons, Chirality, and Area Bounds'. "
              "Every result carries a label (Exact, Numeric, Negative, Definition, Argument); the paper says it does not derive the Einstein equations.",
         status="Not peer reviewed; read from the PDF, the abstract page could not be fetched."),
+    "spectre-monotile-py": dict(
+        tag="SMP", entry="spectre-chair44", authors="B. Hartshorn and T. Romanov (spectre-monotile-py repository)",
+        title="The Spectre monotile: code, notes and toy models behind 'Gauging the Monotile'",
+        year=2026, url="https://github.com/brentharts/spectre-monotile-py",
+        note="Repository (a fork of J. Piotraschke's spectre-monotile-py) with the tile geometry, the Spectre-Hat flow, the "
+             "registers and their gauging, and ledgers of what is proved, checked and open (MATH_GAPS.md).",
+        status="Code and notes; not peer reviewed."),
+    "smith-hat": dict(
+        tag="SMKG1", entry="spectre-chair44", authors="D. Smith, J. S. Myers, C. S. Kaplan and C. Goodman-Strauss",
+        title="An aperiodic monotile",
+        year=2024, url="https://arxiv.org/abs/2303.10798",
+        note="Combinatorial Theory 4 (1), 2024; arXiv:2303.10798. The hat.", status="Published."),
+    "smith-spectre": dict(
+        tag="SMKG2", entry="spectre-chair44", authors="D. Smith, J. S. Myers, C. S. Kaplan and C. Goodman-Strauss",
+        title="A chiral aperiodic monotile",
+        year=2024, url="https://arxiv.org/abs/2305.17743",
+        note="Combinatorial Theory 4 (2), 2024; arXiv:2305.17743. The Spectre.", status="Published."),
+    "seifnashri-shao": dict(
+        tag="SS", entry="spectre-chair44", authors="S. Seifnashri and S.-H. Shao",
+        title="Non-invertible quantum cellular automata I: Microscopic definition of non-invertible symmetries",
+        year=2026, url="https://arxiv.org/abs/2611.22928",
+        note="arXiv:2611.22928. Cited in the tiny edition and by the gauging note of the companion repository.",
+        status="arXiv preprint; cited as described in those sources."),
     "hartshorn-hopf-trees": dict(
         tag="HHT", entry="spectre-chair44", authors="B. Hartshorn",
         title="From Horned Spheres to Hopf Trees: Linking Graphs, Mobius Invariants, and Coxeter Reflection Families",

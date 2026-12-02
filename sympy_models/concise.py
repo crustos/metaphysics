@@ -502,6 +502,28 @@ def selected_section(eqs_by_key) -> tuple[str, set[str]]:
 
 
 
+# Cross-references into the combined book (tools/build_book_hartshorn_romanov.py). \inbook{...} prints its argument in
+# the book and nothing in the standalone paper, so the paper has no reference to a label it does not contain.
+BOOK_LINKS = {
+    "sec:kb": "mp:primer", "sec:carcassi": "mc:derivation", "sec:carcassi-info": "mc:information",
+    "sec:carcassi-lagrangian": "mc:lagrangian", "sec:carcassi-boosts": "mc:boosts", "sec:carcassi-fluid": "mc:fluid",
+    "sec:carcassi-field": "mc:field", "sec:carcassi-relativistic": "mc:relativity", "sec:carcassi-counting": "mc:counting",
+    "sec:carcassi-inner": "mc:quantum", "sec:carcassi-quantum": "mc:quantum", "sec:tilings": "mm:substitution",
+    "sec:related": "mm:gauge", "app:hr": "mm:monotile", "sec:hat": "mm:substitution",
+}
+
+
+def book_links(tex: str) -> str:
+    """After each heading whose label is in BOOK_LINKS, add a pointer to the background appendix of the book."""
+    for label, target in BOOK_LINKS.items():
+        marker = "\\label{" + label + "}\n"
+        if marker in tex:
+            tex = tex.replace(marker, marker + "\\inbook{\\emph{Background: Appendix~\\ref{" + target + "}.} }", 1)
+    return tex
+
+CARCASSI_MODELS = ("carcassi", "carcassi_bridges", "classical_counting", "classical_relativistic", "complex_inner_product", "irreducible_evolution")
+
+
 def numbers(eqs, explored) -> dict:
     """The counts the abstract and introduction quote, computed at build time."""
     import pkgutil
@@ -514,8 +536,8 @@ def numbers(eqs, explored) -> dict:
         "nRegEq": len(eqs), "nChecks": len(eqlib.checks()),
         "nExplore": len(explored), "nExploreChecks": sum(len(x.checks) for x in explored),
         "nKbCarcassi": len(kb._gc.EQUATIONS),
-        "nCarcassiEq": sum(1 for e in eqs if e.model == "carcassi"),
-        "nCarcassiChecks": sum(1 for m, _, _ in eqlib.checks() if m == "carcassi"),
+        "nCarcassiEq": sum(1 for e in eqs if e.model in CARCASSI_MODELS),
+        "nCarcassiChecks": sum(1 for m, _, _ in eqlib.checks() if m in CARCASSI_MODELS),
     }
 
 
@@ -700,6 +722,7 @@ def write(out_dir: Path, eqs) -> list[Path]:
                  "checks passed in the full equations document.\n" + sel)
     hr_tex, _ = cp.hartshorn_romanov_appendix(by_key)
     lines.append(hr_tex)
+    lines = [book_links(x) for x in lines]
     body_text = "\n".join(lines)
     keys = {k.strip() for m in re.findall(r"\\cite\w*\{([^}]*)\}", body_text) for k in m.split(",")}
     unknown = keys - set(kb.references())

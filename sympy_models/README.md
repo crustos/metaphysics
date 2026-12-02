@@ -18,9 +18,9 @@ formulas are consistent with each other; they do not re-prove any paper.
 | `eqlib.py` | the `Equation` registry (`REGISTRY`, `SOURCE_KINDS`, `latex_str`) that models register into |
 | `document.py`, `kbdoc.py` | turn the registry and the graph into LaTeX (`build/`) |
 | `concise.py`, `carcassi_paper.py`, `concise_document.tex` | the paper "A Generated Knowledge Base: Building on G. Carcassi" (20 pages); `carcassi_paper.py` writes the sections on Carcassi, `concise.py` the rest and the appendices |
-| `kb_carcassi.py` | Carcassi's equations as graph data: quantities, nine equations, readings, links, references |
+| `kb_carcassi.py` | Carcassi's equations as graph data: quantities, eleven equations, readings, links, references |
 | `explore/` | eight exploration scripts, each returns a `Result` with checks; `concise.py` runs them all |
-| `models/` | 23 models: `carcassi.py` (21 registered statements, 66 checks, from the notes of the book), and the ones the paper and the knowledge base need (tilings, Yang-Mills scaling, E8, gauge, Hopf) |
+| `models/` | 29 models. From the book (45 statements, 188 checks): `carcassi.py` (the notes, 16 statements), `carcassi_bridges.py` (library readings, joins, the tilings bridge, recent references, 7), `classical_counting.py` (counting labels, the classical uncertainty relation, 5), `classical_relativistic.py` (invariant Hamiltonian, kinematics, Lorentz force, anti-states, 7), `complex_inner_product.py` (the reference card and the relabelling of fragments, 6), `irreducible_evolution.py` (projections, Schroedinger as Hamilton, the Klein-Gordon sketch, 4). `gauging_monotile.py` recomputes eight statements of the Hartshorn-Romanov paper and its repository (among them the area of the tile and the vertex count of the register). The rest are the ones the paper and the knowledge base need (tilings, Yang-Mills scaling, E8, gauge, Hopf). A model that exports `BRIDGES` must be listed in `knowledge.BRIDGE_MODELS` and sort before `knowledge` |
 | `pictures.py` | the four figures of the paper (needs matplotlib) |
 | `equations_document.tex` | the long document: every registered equation, by source entry |
 
