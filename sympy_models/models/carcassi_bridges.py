@@ -6,7 +6,8 @@ models/carcassi.py checks the computations of the notes. This module registers w
   * three joins of the graph between Carcassi's equations and other library equations;
   * a bridge to the tilings: the hat's substitution is unimodular (determinant -1) but inflates area by phi^4, so by
     the entropy law of [GCI] a distribution over a tile gains ln(phi^4) nats per inflation step;
-  * two checks tying references of the tiny edition (Banks, Eroshenko) to library equations.
+  * two checks tying references of the tiny edition (Banks, Eroshenko) to library equations;
+  * the entropy of one bit, as a localisation to half a range, in the law of [GCI] and in Boltzmann's formula.
 
 Not tested: the arguments of the works cited; the correspondence with the tilings is between two formulas and is not
 a theorem about tilings or phase space. Quoted and not derived: the hat's characteristic polynomial, the Spectre's
@@ -44,6 +45,7 @@ def build_and_verify():
     _knowledge_base_joins()
     _bridge_to_tilings()
     _related_work()
+    _one_bit()
 
 
 def _knowledge_base_readings():
@@ -179,3 +181,37 @@ def _related_work():
         for passed in j2.verify():
             check(NAME, passed, True, eq=e2)
     BRIDGES[e2.key] = ["Schwarzschild radius", "Escape velocity"]
+
+
+# --------------------------------------------------------------------------------------------------
+def _one_bit():
+    """The entropy of localising to half a range, three ways: the law of [GCI], Boltzmann's formula, and the register."""
+    L, kB, W, T = sp.symbols("L k_B W T", positive=True)
+    x = sp.symbols("x", real=True)
+    ent = lambda width: -sp.integrate((1 / width) * sp.log(1 / width), (x, 0, width))
+    e = _eq("gcr_one_bit", "The entropy of localising to half a range",
+            "derived: the entropy law of [GCI] with J = 2, beside the library's Boltzmann entropy",
+            r"I(L)-I(L/2)=\ln 2,\qquad S=k_B\ln W:\ \ S(W)-S(W/2)=k_B\ln 2,\qquad Q=k_BT\ln 2",
+            "A uniform distribution over a range L has information entropy ln L; over half the range, ln L - ln 2. By the "
+            "library's law for a change of variables this is the shift for a Jacobian 2, and in Boltzmann's formula it is "
+            "the halving of the number of microstates, k_B ln 2: the entropy of one bit, and at temperature T the heat "
+            "k_B T ln 2 associated with Landauer's principle. The same ln 2 is the entropy of one bit of the tiling "
+            "register and the bound per cut edge of its gauged version. The papers cited argue that this cost is paid at "
+            "measurement, when a molecule or an absorber is localised, and not at erasure; which of the two it is, is their "
+            "argument and is not tested here. The check is that the three expressions are the same number.",
+            ["kastner-demon", "schlatter-kastner", "carcassi-information"], kind="derived")
+    check(NAME, "a uniform distribution over L has entropy ln L, and over L/2 it has ln L - ln 2",
+          sp.simplify(sp.expand_log(ent(L) - sp.log(L), force=True)) == 0
+          and sp.simplify(sp.expand_log(ent(L) - ent(L / 2) - sp.log(2), force=True)) == 0, eq=e)
+    check(NAME, "the library's 'Entropy under change of variables' with J = 2: x = 2y maps the half range onto the whole",
+          holds("Entropy under change of variables", I_x=sp.log(L / 2), I_y=sp.log(L), J=2), eq=e)
+    S = kb.equation("Boltzmann entropy").relation().rhs
+    k_, W_ = sp.Symbol("k_B"), sp.Symbol("W")
+    check(NAME, "the library's 'Boltzmann entropy': S(W) - S(W/2) = k_B ln 2",
+          sp.simplify(sp.expand_log(S - S.subs(W_, W_ / 2), force=True) - k_ * sp.log(2)) == 0, eq=e)
+    check(NAME, "one bit of a register has entropy ln 2, and n bits n ln 2: ln 2^12 = 12 ln 2 for the icosahedron",
+          sp.simplify(sp.expand_log(sp.log(2**12), force=True) - 12 * sp.log(2)) == 0, eq=e)
+    import scipy.constants as sc
+    check(NAME, "k_B T ln 2 at 300 K is 2.87e-21 J", abs(sc.k * 300 * float(sp.log(2)) - 2.87e-21) < 1e-23, eq=e)
+    del kB, W, T
+    BRIDGES[e.key] = ["Entropy under change of variables", "Boltzmann entropy"]

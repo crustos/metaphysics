@@ -203,9 +203,16 @@ def _pairs_and_loops():
               "largest eigenvalue of the path with k+1 nodes whose closed walks count the invariant states (the dimensions "
               "above), so the dimensions grow as d_k^12 at most. At level 2 it is the square root of 2, the value for "
               "Majorana modes, and at level 3 it is the golden ratio. The relations are checked on three spins at d = 2; the "
-              "level-k representation is the paper's and is not built here.", ["hr-gauging-monotile"], kind="derived")
+              "level-k representation is the paper's and is not built here. The generator e is one minus the exchange of the two "
+              "spins, so the coupling of the register is the operator that permutes two labels: it is zero on states "
+              "symmetric under the exchange and 2 on the antisymmetric one.", ["hr-gauging-monotile", "kastner-symmetrization"], kind="derived")
     check(NAME, "e = 1/2 - 2 S.S is Hermitian with e^2 = 2e, twice the singlet projector (trace 2 on two spins, 4 with a spectator)",
           e1.H == e1 and e1 * e1 == 2 * e1 and e1.trace() == 4, eq=e2_)
+    swap12 = sp.eye(8) * half + 2 * SS12                                   # exchanges the first two spins
+    basis = lambda bits: sp.Matrix([1 if i == int("".join(map(str, bits)), 2) else 0 for i in range(8)])
+    check(NAME, "e = 1 - (exchange of the two spins): the coupling is the operator that permutes two labels",
+          all(swap12 * basis((x, y, z)) == basis((y, x, z)) for x in (0, 1) for y in (0, 1) for z in (0, 1))
+          and e1 == sp.eye(8) - swap12, eq=e2_)
     check(NAME, "the Temperley-Lieb relations on three spins: e1 e2 e1 = e1 and e2 e1 e2 = e2", e1 * e2 * e1 == e1 and e2 * e1 * e2 == e2, eq=e2_)
     check(NAME, "d_1 = 1, d_2 = sqrt 2, d_3 = the golden ratio, d_4 = sqrt 3, and d_k -> 2",
           d(1) == 1 and sp.simplify(d(2) - sp.sqrt(2)) == 0 and sp.simplify(d(3) - phi) == 0
