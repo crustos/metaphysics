@@ -172,6 +172,31 @@ REFERENCES = {
         note="Foundations of Physics; arXiv:2111.09107.", status="Published."),
 }
 
+# works cited in the tiny edition of the derivation that the graph ties to (see models/carcassi.py)
+REFERENCES.update({
+    "kiefer-time": dict(
+        tag="KCT", entry=ENTRY, authors="C. Kiefer, L. Chataignier and M. Tyagi",
+        title="Time and its arrow from quantum geometrodynamics?",
+        year=2024, url="https://arxiv.org/abs/2407.01727", doi="10.1088/1742-6596/2883/1/012008",
+        note="arXiv:2407.01727. Classical time and an arrow from the Wheeler-DeWitt equation, with the arrow as growing "
+             "entanglement and a boundary condition of zero initial entanglement; presented as tentative.",
+        status="Cited in the tiny edition of the derivation; no equation of the graph."),
+    "eroshenko-warp": dict(
+        tag="Ero", entry=ENTRY, authors="Yu. N. Eroshenko",
+        title="Escape from a black hole with spherical warp drive",
+        year=2022, url="https://arxiv.org/abs/2210.17468", doi="10.1142/S0217751X23500161",
+        note="arXiv:2210.17468. A warp-drive layer crossing the horizon outwards; requires matter violating the energy "
+             "conditions; the escape of information is called highly hypothetical.",
+        status="Cited in the tiny edition of the derivation, as a proposal about information."),
+    "banks-observers": dict(
+        tag="Ban", entry=ENTRY, authors="T. Banks",
+        title="Physics, Philosophy, Observers and Multiverses",
+        year=2024, url="https://arxiv.org/abs/2411.05893",
+        note="arXiv:2411.05893. A finite detector accesses exponentially fewer states than the region it probes, so some "
+             "quantum-gravity models are untestable.",
+        status="Cited in the tiny edition of the derivation."),
+})
+
 REPOSITORY = {
     "authors": "Gabriele Carcassi and co-authors, collected by brentharts", "tag": "physics",
     "title": "physics: the papers and notes of Gabriele Carcassi",

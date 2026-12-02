@@ -33,7 +33,8 @@ def introduction() -> str:
         "and in a few places disagree with them in small ways, which are listed with the results: a sign in the "
         "expansion of the Euler--Lagrange equation, an exchange of derivatives, an index, and, in the note on boosts, "
         "a sign convention that accounts for the passage the source marks as unfinished. One bridge to the "
-        "tilings is drawn and labelled as a correspondence (Section~\\ref{sec:tilings}). The earlier exploratory "
+        "tilings is drawn and labelled as a correspondence (Section~\\ref{sec:tilings}), and three recent references of "
+        "the tiny edition are tied to the graph where they touch an equation (Section~\\ref{sec:related}). The earlier exploratory "
         "material of the knowledge base, on the golden hat, the Yang--Mills scaling chain and $E_8$, is kept as "
         "Appendix~\\ref{app:speculation}, rewritten to say where it does and does not touch Carcassi's work.\n\n"
         "The checks test computations: that an expansion is an identity, that a bracket closes, that a form is "
@@ -174,6 +175,38 @@ def tilings_section(by_key) -> tuple[str, set[str]]:
         "This is a correspondence between two formulas. A tiling is not a phase space, and nothing here uses a "
         "symplectic form. It says what the entropy law gives when its Jacobian is not $1$, and it is stated so that "
         "it can be wrong.\n"), set(eq.cites)
+
+
+def related_section(by_key) -> tuple[str, set[str]]:
+    def show(key):
+        eq = by_key[key]
+        n = len(eq.verified)
+        return (f"\\noindent {esc(eq.title)}{cite(eq.cites)} \\textit{{({n} check{'s' if n != 1 else ''}).}}\n"
+                f"\\begin{{equation}}\\label{{ceq:{eq.key}}}\n  {eq.latex(multiline=True)}\n\\end{{equation}}\n")
+    tex = (
+        "\\section{Recent references and the graph}\\label{sec:related}\n"
+        "The tiny edition of the derivation cites three further works, listed with the others in the README. "
+        "They are context for the derivation, and the graph holds them as references; two touch an equation of the "
+        "library, and one does not.\n\n"
+        "\\paragraph{Time and its arrow.} Kiefer, Chataignier and Tyagi obtain a classical time and an arrow from "
+        "the Wheeler--DeWitt equation, with the arrow carried by the growth of entanglement and a boundary condition of "
+        "zero initial entanglement at small scale factor, which they call a reasonable choice and present as "
+        "tentative~\\cite{kiefer-time}. The graph has no equation for it. Its entropy is an entanglement entropy of a "
+        "reduced state, a different quantity from the information entropy of Section~\\ref{sec:carcassi-info}, which is "
+        "relative to the coordinates, and the graph keeps different quantities apart rather than join them.\n\n"
+        "\\paragraph{Detectors.} Banks argues that a finite detector can access exponentially fewer states than the "
+        "region of spacetime it probes, so that some models of quantum gravity cannot be told from models with fewer "
+        "states~\\cite{banks-observers}. The number it compares is the count of states of a region, which the graph "
+        "gives by joining the Boltzmann entropy and the Bekenstein--Hawking entropy.\n"
+        + show("gcr_state_count") + "\n"
+        "The argument itself is not tested.\n\n"
+        "\\paragraph{Information leaving a black hole.} Eroshenko proposes a spherical warp-drive layer that crosses a "
+        "horizon outwards, with fields evolving without singularities and, hypothetically, particles and information "
+        "escaping~\\cite{eroshenko-warp}; it needs matter violating the energy conditions, and the author calls the "
+        "last step highly hypothetical. The graph can state one fact about it, the speed the layer has to exceed.\n"
+        + show("gcr_horizon_escape") + "\n"
+        "The metric of the paper is not in the graph.\n")
+    return tex, {"kiefer-time", "banks-observers", "eroshenko-warp"}
 
 
 def conclusion() -> str:

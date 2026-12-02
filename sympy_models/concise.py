@@ -641,6 +641,8 @@ def write(out_dir: Path, eqs) -> list[Path]:
     lines.append(carcassi_tex)
     tilings_tex, _ = cp.tilings_section(by_key)
     lines.append(tilings_tex)
+    related_tex, _ = cp.related_section(by_key)
+    lines.append(related_tex)
     lines.append(cp.conclusion())
     # ---- Appendix A: the earlier exploratory paper ----
     lines.append(cp.appendix_lead())
