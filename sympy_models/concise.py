@@ -507,7 +507,8 @@ def selected_section(eqs_by_key) -> tuple[str, set[str]]:
 BOOK_LINKS = {
     "sec:kb": "mp:primer", "sec:carcassi": "mc:derivation", "sec:carcassi-info": "mc:information",
     "sec:carcassi-lagrangian": "mc:lagrangian", "sec:carcassi-boosts": "mc:boosts", "sec:carcassi-fluid": "mc:fluid",
-    "sec:carcassi-field": "mc:field", "sec:carcassi-relativistic": "mc:relativity", "sec:carcassi-counting": "mc:counting",
+    "sec:carcassi-field": "mc:field", "sec:carcassi-multi": "mc:information", "sec:carcassi-transport": "mc:relativity", "sec:carcassi-momentum": "mc:quantum",
+    "sec:carcassi-relativistic": "mc:relativity", "sec:carcassi-counting": "mc:counting",
     "sec:carcassi-inner": "mc:quantum", "sec:carcassi-quantum": "mc:quantum", "sec:tilings": "mm:substitution",
     "sec:related": "mm:gauge", "app:hr": "mm:monotile", "sec:hat": "mm:substitution",
 }
@@ -546,7 +547,8 @@ def book_links(tex: str) -> str:
                   lambda m: " \\inbook{\\textit{Entry: Eq.~\\eqref{eq:" + m.group(1) + "}.}}" + m.group(0), tex)
 
 
-CARCASSI_MODELS = ("carcassi", "carcassi_bridges", "classical_counting", "classical_relativistic", "complex_inner_product", "irreducible_evolution")
+CARCASSI_MODELS = ("adlam_kastner", "carcassi", "carcassi_bridges", "carcassi_field", "classical_counting", "classical_multi_dof", "classical_relativistic", "classical_transport",
+                   "complex_inner_product", "irreducible_evolution", "irreducible_momentum", "rational_states")
 
 
 def numbers(eqs, explored) -> dict:
@@ -668,7 +670,38 @@ def write(out_dir: Path, eqs) -> list[Path]:
     except ImportError as exc:                       # matplotlib missing: the paper builds without Section 'Four pictures'
         print(f"concise: pictures skipped ({exc})")
         pic_checks = []
-    fig_checks = sum(len(d.checks) for d in (phys, geo, tra, chi)) + len(pic_checks)
+    try:
+        import pictures_carcassi
+        cpic_checks = pictures_carcassi.make(out_dir)
+    except ImportError as exc:
+        print(f"concise: Carcassi figures skipped ({exc})")
+        cpic_checks = []
+    try:
+        import pictures_hr
+        hpic_checks = pictures_hr.make(out_dir)
+    except ImportError as exc:
+        print(f"concise: Hartshorn-Romanov figures skipped ({exc})")
+        hpic_checks = []
+    try:
+        import pictures_spectre
+        spic_checks = pictures_spectre.make(out_dir)
+    except ImportError as exc:
+        print(f"concise: monotile teaching figures skipped ({exc})")
+        spic_checks = []
+    try:
+        import pictures_philosophy
+        fpic_checks = pictures_philosophy.make(out_dir)
+    except ImportError as exc:
+        print(f"concise: philosophy figures skipped ({exc})")
+        fpic_checks = []
+    try:
+        import pictures_counting
+        kpic_checks = pictures_counting.make(out_dir)
+    except ImportError as exc:
+        print(f"concise: counting figures skipped ({exc})")
+        kpic_checks = []
+    fig_checks = (sum(len(d.checks) for d in (phys, geo, tra, chi)) + len(pic_checks) + len(cpic_checks) + len(hpic_checks)
+                  + len(spic_checks) + len(fpic_checks) + len(kpic_checks))
 
     import carcassi_paper as cp
     byname = {x.name: x for x in explored}
@@ -686,6 +719,8 @@ def write(out_dir: Path, eqs) -> list[Path]:
     lines.append(ftex)
     carcassi_tex, carcassi_cites = cp.carcassi_sections(by_key, registry)
     lines.append(carcassi_tex)
+    if cpic_checks:
+        lines.append(cp.pictures_section(len(cpic_checks)))
     tilings_tex, _ = cp.tilings_section(by_key)
     lines.append(tilings_tex)
     related_tex, _ = cp.related_section(by_key)
@@ -747,6 +782,18 @@ def write(out_dir: Path, eqs) -> list[Path]:
                  "checks passed in the full equations document.\n" + sel)
     hr_tex, _ = cp.hartshorn_romanov_appendix(by_key)
     lines.append(hr_tex)
+    if hpic_checks:
+        import pictures_hr
+        lines.append(pictures_hr.section(len(hpic_checks)))
+    if spic_checks:
+        import pictures_spectre
+        lines.append(pictures_spectre.section(len(spic_checks)))
+    if fpic_checks:
+        import pictures_philosophy
+        lines.append(pictures_philosophy.section(len(fpic_checks)))
+    if kpic_checks:
+        import pictures_counting
+        lines.append(pictures_counting.section(len(kpic_checks), by_key))
     lines = [book_links(x) for x in lines]
     body_text = "\n".join(lines)
     keys = {k.strip() for m in re.findall(r"\\cite\w*\{([^}]*)\}", body_text) for k in m.split(",")}

@@ -99,6 +99,40 @@ def carcassi_sections(by_key, registry) -> tuple[str, set[str]]:
               "Not checked: that preserving every marginal in several degrees of freedom forces the symplectic "
               "structure, and the converse; both are theorems of the paper."),
 
+        group("Several degrees of freedom", "sec:carcassi-multi",
+              "The paper asks for more than the conservation of volume when there are several degrees of freedom: the "
+              "area of each one must be conserved, and the parts must stay independent~\\cite{carcassi-information,carcassi-derivation}. "
+              "In linear and Gaussian cases this can be computed. The volume form is the product of the area forms, and it "
+              "splits over a composite as the binomial identity says. The generators of the linear symplectic maps (shears, "
+              "couplings between degrees of freedom, squeezes) preserve the form and the entropy of a Gaussian. "
+              "A map that acts on each degree of freedom separately never changes the mutual information between them, "
+              "canonical or not; what a canonical map adds is that each marginal entropy is unchanged, and a map of "
+              "unit determinant that stretches one degree of freedom and compresses another moves entropy from one "
+              "marginal to the other. A canonical coupling keeps the total entropy and turns a product distribution into a "
+              "correlated one: conservation of information does not keep independent parts independent, since an interaction "
+              "correlates them. Last, the paper's reading of Gromov's theorem is checked in its linear form on 300 sampled "
+              "symplectic maps: no shadow on a plane $(q_i,p_i)$ shrinks, and a volume-preserving map that does shrink one "
+              "is not symplectic.",
+              ["gcm_volume_form", "gcm_symplectic_gaussian", "gcm_marginals", "gcm_coupling", "gcm_non_squeezing"],
+              "Not checked: the nonlinear theorem of Gromov, which the sample does not prove, and the converse "
+              "propositions of the paper."),
+
+        group("Transported variables, units and time", "sec:carcassi-transport",
+              "The derivation labels each state by the values its variables had at the start, and a distribution is "
+              "transported with them~\\cite{carcassi-derivation,carcassi-information}. For the harmonic oscillator and a particle "
+              "in a uniform field these initial values are written out and are conjugate; for a general Hamiltonian the "
+              "Jacobian of the flow keeps determinant one, because the variational equation has a trace-free matrix. "
+              "A Gaussian distribution transported this way solves the Liouville equation. The remark that such a "
+              "system cannot tell time is checked against its footnote: the phase-space volume is a clock only if the "
+              "flow changes it, which a damped flow does (the area falls as $e^{-\\gamma t}$) and Hamiltonian flow "
+              "does not. A change of the time variable $\\hat t=f(t)$ keeps the equations Hamiltonian with "
+              "$\\hat H=H/f'$, which depends on time unless $f$ is linear, and the extended two-form is preserved when the "
+              "energy scales the same way. Last, the paper's example of units: a density is not a function of the "
+              "state, and a change of unit shifts the entropy by a constant.",
+              ["ctt_transported_canonical", "ctt_liouville", "ctt_clock", "ctt_time_change", "ctt_units"],
+              "Not checked: that transported variables exist for every deterministic and reversible evolution, "
+              "and the statement about the universe as a whole."),
+
         group("The Lagrangian note", "sec:carcassi-lagrangian",
               "The note asks when the variational problem is well defined and works out the case in which the "
               "Euler--Lagrange equation does not determine the acceleration~\\cite{carcassi-lagrangian}. The algebra "
@@ -139,8 +173,19 @@ def carcassi_sections(by_key, registry) -> tuple[str, set[str]]:
               "contraction of the energy-momentum tensor with the evolution direction gives the Hamiltonian density, "
               "for any evolution direction; and the question the note leaves open, whether the gradient of $s$ is minus "
               "the evolution vector, has the answer yes if and only if the evolution is normal to the surfaces of "
-              "equal $s$, which is what the note's subscript $\\perp$ says.",
-              ["gcf_spin_brackets", "gcf_energy_momentum", "gcf_gradient_of_s"]),
+              "equal $s$, which is what the note's subscript $\\perp$ says. The remaining statements of the notes are checked as well: "
+              "the precession of the classical spin, the time-based, covariant and Lagrangian equations of a scalar field "
+              "(which agree), the preservation of the form of a lattice field, and the Dirac part described below.",
+              ["gcf_spin_brackets", "gcf_energy_momentum", "gcf_gradient_of_s", "gcf_spin_precession",
+               "gcf_dirac_factor", "gcf_dirac_states", "gcf_dirac_spin", "gcf_field_equations",
+               "gcf_field_symplectic", "gcf_foliation_divergence"],
+              "The Dirac part is checked with the matrices that satisfy $\\{\\gamma^a,\\gamma^b\\}=-2\\eta^{ab}$: the operator "
+              "$c(\\gamma^a p_a+mc)$ then factors the free invariant Hamiltonian, and its kernel is two dimensional at each "
+              "sign of the energy on the mass shell. The note's null vectors of the two chiralities give a velocity "
+              "and a spin vector of the right size at rest. The step that links the notes to the covariant field "
+              "equations, $\\partial_a\\partial_sx^a=\\partial_s\\partial_ax^a=0$, holds for a foliation by parallel hyperplanes "
+              "and not for the hyperbolae of constant proper time, where the divergence is $1/s$ and the equation along "
+              "$s$ gains a friction term."),
 
         group("Relativistic mechanics and kinematics", "sec:carcassi-relativistic",
               "The classical half of the derivation ends with time-dependent evolution on an extended phase space and, "
@@ -197,6 +242,51 @@ def carcassi_sections(by_key, registry) -> tuple[str, set[str]]:
               "momentum conjugate to time is minus the energy, the convention that the boost note was found to need "
               "(Section~\\ref{sec:carcassi-boosts}).",
               ["qev_projection", "qev_schroedinger_hamilton", "qev_joining_states", "qev_invariant_hamiltonian"]),
+
+        group("The momentum operator", "sec:carcassi-momentum",
+              "The quantum half gives the conjugate quantity its operator in one proposition: $-i\\hbar\\,d/dq$, and the "
+              "Fourier transform as the change of variable from $q$ to $p$~\\cite{carcassi-derivation}. What follows from the "
+              "chain rule is checked: the operator follows the covector rule under a change of the state variable, a "
+              "constant added to it does not, and a covector added to it is a gauge potential. The operator is symmetric "
+              "and a real multiple of $d/dq$ is not. The transform takes the operator to multiplication by $p$ and the "
+              "position to $i\\hbar\\,d/dp$; the printed prefactor $1/\\sqrt{2\\pi}$ is an isometry only for $\\hbar=1$, "
+              "the factor $1/\\sqrt{2\\pi\\hbar}$ for every $\\hbar$. A Gaussian state and its transform have widths multiplying to "
+              "$\\hbar/2$ and entropies adding to $\\ln(\\pi e\\hbar)$, the equality case of the bounds of "
+              "Section~\\ref{sec:carcassi-counting}. Hermite functions go to themselves with the factor $(-i)^n$. On a "
+              "circle the momentum is discrete, and the count of its values in a strip of phase space is the area of the "
+              "strip in units of $2\\pi\\hbar$.",
+              ["qmo_covariance", "qmo_symmetric", "qmo_fourier", "qmo_gaussian_pair", "qmo_hermite", "qmo_circle"],
+              "Not checked: that the physically meaningful states are the Schwartz space, the covariance theorem that gives "
+              "the operator its form, and the generalisation beyond $\\mathbb R^n$."),
+
+        group("All at once, waves, labels and exponents", "sec:carcassi-philosophy",
+              "The micro book sets Carcassi's derivation beside the philosophy of E.~Adlam and R.~E.~Kastner, and these statements "
+              "check the elementary mathematics under the comparisons~\\cite{adlam-retrocausality,kastner-ti-overview,kastner-symmetrization}. "
+              "An end-condition problem for the oscillator has a unique solution away from the conjugate points, its action generates the "
+              "canonical map, and for a Lagrangian linear in the velocity the end conditions choose nothing. The retarded and advanced "
+              "Green functions of the wave equation are both solutions and the conjugate of a Schr\\\"odinger packet, with time reversed, is "
+              "again one. For two identical particles the states split into symmetric and antisymmetric parts and the cross section "
+              "gets an exchange term. Last, the Kasner exponents of~\\cite{kasner-1921} satisfy the two conditions, step to one "
+              "another by a fractional-linear map when the Mixmaster parameter drops by one, and repeat after seven epochs on the orbit "
+              "of $3+\\sqrt{15}$. Two statements concern relative description, after Adlam's papers on relational quantum "
+              "mechanics~\\cite{adlam-relationality,adlam-collapse}: the state of a system is pure relative to one observer and mixed relative to "
+              "another, and a classical reference of finite spread, which has no description relative to itself, correlates the systems "
+              "described relative to it.",
+              ["akp_all_at_once", "akp_nothing_selected", "akp_advanced_retarded", "akp_exchange", "akp_relative_states", "akp_reference", "akp_kasner"],
+              "Not checked: Adlam's laws on histories for quantum correlations, the physical reality of offer and confirmation waves, "
+              "and whether exchange-related channels are distinct, which are the authors' claims."),
+
+        group("Rational states", "sec:carcassi-rational",
+              "T.~Palmer's Rational Quantum Mechanics~\\cite{palmer-raqm} denies the continuum that the derivation of Carcassi derives: "
+              "the states of a qubit are the points of the sphere whose squared amplitude and phase are rational with a common "
+              "denominator $L$. The statements below are the elementary mathematics that the proposal rests on, checked as "
+              "mathematics. Niven's theorem leaves eight angles in a turn with a rational cosine. The level-$L$ sphere has "
+              "$L(L-1)+2$ points on a grid of equal cells in the canonical coordinates $(\\phi,\\cos\\theta)$, so the discretisation "
+              "counts states by symplectic area. The imaginary unit is a signed permutation of two signs, the complex structure of "
+              "Section~\\ref{sec:carcassi-inner}, and an inequality between sines and a cosine is the uncertainty relation of a qubit.",
+              ["rqs_niven", "rqs_sphere_count", "rqs_bit_strings", "rqs_inequality"],
+              "Not checked: the paper's corollary on spherical triangles, its argument about Bell's inequality, the step to position "
+              "and momentum, the value of $L$, and any physical claim. The paper was read through an automated summary."),
 
         group("Joins in the graph", "sec:carcassi-joins",
               "Eleven equations of the book are in the graph with readings; nine are substituted here and two, the "
@@ -398,3 +488,47 @@ def hartshorn_romanov_appendix(by_key) -> tuple[str, set[str]]:
         "are context for the derivation, and the connections above are to the graph, through the state count and the "
         "entropy law; no proposition of Carcassi's derivation is used or tested by them.\n")
     return tex, {"hr-gauging-monotile", "hartshorn-romanov", "hartshorn-hopf-trees", "hartshorn-bit-threads", "kiefer-time", "spectre-monotile-py"}
+
+
+def pictures_section(n_checks: int) -> str:
+    """Four figures for the Carcassi results, drawn by pictures_carcassi.py from the registered models."""
+    return (
+        "\\subsection{Five figures for these results}\\label{sec:carcassi-figures}\n"
+        "The figures are drawn by \\texttt{pictures\\_carcassi.py} from the functions of the models above, and every plotted "
+        f"number is asserted before it is drawn ({n_checks} checks, counted in the totals). "
+        "Figure~\\ref{fig:carcassi-info} shows the two statements of Section~\\ref{sec:carcassi-multi} that a picture helps: "
+        "the shadow of a ball under a symplectic map and under a map of unit determinant, and the entropy balance of a "
+        "canonical coupling. Figure~\\ref{fig:carcassi-momentum} shows the bound $\\sigma_q\\sigma_p=\\hbar/2$ with the "
+        "states on it and above it, and the discrete momentum of a circle counting states by area "
+        "(Section~\\ref{sec:carcassi-momentum}). Figure~\\ref{fig:carcassi-field} shows the two foliations of the correction in "
+        "Section~\\ref{sec:carcassi-field}, and Figure~\\ref{fig:carcassi-dirac} the mass shell and the velocity of the Dirac note. Figure~\\ref{fig:carcassi-boost} shows the defect of the boost note's rule and the area of a region under damped and Hamiltonian flow (Sections~\\ref{sec:carcassi-boosts} and~\\ref{sec:carcassi-transport}).\n\n"
+        "\\begin{figure}[!htbp]\\centering\n  \\includegraphics[width=\\linewidth]{build/fig_carcassi_info.pdf}\n"
+        "  \\caption{Several degrees of freedom. (a)~The shadow on the $(q_1,p_1)$ plane of the unit ball in four-dimensional "
+        "phase space under a symplectic map (it grows, by a factor of about $1.45$) and under the volume-preserving map "
+        "$\\mathrm{diag}(\\tfrac12,\\tfrac12,2,2)$, which is not symplectic (it shrinks to a quarter); the dashed circle is the "
+        "ball's own shadow. (b)~The canonical coupling $q_1\\mapsto q_1+cq_2$, $p_2\\mapsto p_2-cp_1$ applied to two independent unit "
+        "Gaussians: the total entropy stays, the marginals gain $\\ln(1+c^2)$ together, which is the mutual information.}"
+        "\\label{fig:carcassi-info}\n\\end{figure}\n\n"
+        "\\begin{figure}[!htbp]\\centering\n  \\includegraphics[width=\\linewidth]{build/fig_carcassi_momentum.pdf}\n"
+        "  \\caption{The momentum operator. (a)~Widths of position and momentum: no distribution lies below the curve "
+        "$\\sigma_q\\sigma_p=\\hbar/2$; Gaussians lie on it, and free evolution, a shear that keeps the entropy, moves a "
+        "Gaussian off it. (b)~On a circle of length $L$ the momentum values $2\\pi\\hbar n/L$ in the strip $|p|\\le P$ number "
+        "$2\\lfloor PL/2\\pi\\hbar\\rfloor+1$, which follows the area $2PL$ divided by $h=2\\pi\\hbar$ (dotted).}"
+        "\\label{fig:carcassi-momentum}\n\\end{figure}\n\n"
+        "\\begin{figure}[!htbp]\\centering\n  \\includegraphics[width=\\linewidth]{build/fig_carcassi_field.pdf}\n"
+        "  \\caption{Where the step $\\partial_a\\partial_sx^a=0$ of the field notes holds. Grey: surfaces of constant $s$; blue: lines "
+        "of constant $s_\\perp$; orange: the evolution direction $\\partial_sx^a$. (a)~Constant proper time: the lines fan out, "
+        "the volume element grows as $s$, and the divergence is $1/s$. (b)~A boosted foliation by parallel hyperplanes: the "
+        "evolution direction is constant and the divergence is zero.}\\label{fig:carcassi-field}\n\\end{figure}\n\n"
+        "\\begin{figure}[!htbp]\\centering\n  \\includegraphics[width=\\linewidth]{build/fig_carcassi_dirac.pdf}\n"
+        "  \\caption{The Dirac note. (a)~The mass shell $E=\\pm\\sqrt{p^2c^2+m^2c^4}$ for $m=c=1$: the kernel of "
+        "$\\gamma\\cdot p+mc$ has dimension two at each marked point on it and zero at each cross off it. (b)~The "
+        "square of the note\'s velocity $u=\\tfrac c2(n_R+n_L)$ against the angle between the spin directions of the two "
+        "chiralities: $-c^2$ when they agree (the rest frame), zero when they are opposite.}"
+        "\\label{fig:carcassi-dirac}\n\\end{figure}\n\n"
+        "\\begin{figure}[!htbp]\\centering\n  \\includegraphics[width=\\linewidth]{build/fig_carcassi_boost.pdf}\n"
+        "  \\caption{Boosts and the clock. (a)~The largest entry of the difference between the pulled-back and the original two-form "
+        "under a Lorentz boost of rapidity $\\zeta$ ($c=1$): it is nonzero for the covector rule of the note and zero when $E=-p_t$. "
+        "(b)~The area of a region of the $(q,p)$ plane under $\\dot q=p$, $\\dot p=-q-\\gamma p$: constant for $\\gamma=0$ and "
+        "$e^{-\\gamma t}$ otherwise, so only a non-Hamiltonian flow gives the system a clock.}"
+        "\\label{fig:carcassi-boost}\n\\end{figure}\n\\FloatBarrier\n")

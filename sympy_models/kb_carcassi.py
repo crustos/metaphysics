@@ -285,20 +285,23 @@ REFERENCES.update({
         year=2022, url="https://arxiv.org/abs/2201.12934",
         note="arXiv:2201.12934. Argues that an 'all-at-once' conception of retrocausality, with probabilities assigned to "
              "whole histories, is more coherent than a dynamical one, and that accepting nonlocality without a preferred "
-             "frame leads to it.", status="arXiv preprint; abstract read."),
+             "frame leads to it.", status="arXiv preprint; text read through an automated summary of its first 100000 of 112450 "
+        "characters (the end, with the discussion of Kent's model, was not seen)."),
     "adlam-collapse": dict(
         tag="Ad2", entry=ENTRY, authors="E. Adlam",
         title="Why does the wavefunction 'collapse' in relational approaches to quantum mechanics?",
         year=2026, url="https://arxiv.org/abs/2604.12094",
         note="arXiv:2604.12094. Quantum events as a discontinuity of description when a system interacts with the "
              "reference system relative to which it is described, since a reference system is not described relative to "
-             "itself; quantum mechanics then does not describe all physical facts.", status="arXiv preprint; abstract read."),
+             "itself; quantum mechanics then does not describe all physical facts.",
+        status="arXiv preprint; text of v2 read through an automated summary."),
     "adlam-relationality": dict(
         tag="Ad3", entry=ENTRY, authors="E. Adlam", title="What kind of relationality does quantum mechanics exhibit?",
         year=2026, url="https://link.springer.com/article/10.1007/s13194-025-00709-6", doi="10.1007/s13194-025-00709-6",
         note="European Journal for Philosophy of Science 16, 8. Develops the relational quantum mechanics of Adlam and "
              "Rovelli (2023), in which the quantum relations are part of the theory and dynamical.",
-        status="Published; abstract read."),
+        status="Published; text read through an automated summary of its first 100000 of 135320 characters (the discussion of "
+        "extended Wigner's-friend theorems and the conclusion were not seen)."),
     "adlam-indiscernibility": dict(
         tag="Ad4", entry=ENTRY, authors="E. Adlam", title="Quantum Indiscernibility and Perspectivalism",
         year=2026, url="https://digitalcommons.chapman.edu/scs_articles/1180/", doi="10.53941/hihep.2026.100004",
@@ -330,6 +333,29 @@ REFERENCES.update({
         note="arXiv:2412.20554. In the transactional interpretation the absorption of a photon localises the absorber and "
              "lowers its information entropy, which must be balanced by entropy production; a model of that production.",
         status="Published (DOI as listed on arXiv); abstract read."),
+    "palmer-raqm": dict(
+        tag="Pa", entry=ENTRY, authors="T. Palmer",
+        title="Solving the Mysteries of Quantum Mechanics: Why Nature Abhors a Continuum",
+        year=2026, url="https://arxiv.org/abs/2602.16382",
+        note="arXiv:2602.16382 (v1, 18 February 2026; listed as under review at Proc. R. Soc. A). Proposes Rational Quantum Mechanics: "
+             "a discretised Hilbert space in which squared amplitudes and phases are rational with a common denominator L, with "
+             "Niven's theorem on rational cosines as the source of complementarity, and a failure of measurement independence "
+             "for exact settings in place of nonlocality.",
+        status="arXiv preprint, not peer reviewed; read through an automated summary of the full text, in which several equations were garbled. "
+               "Its companion papers were not read."),
+    "kastner-ti-overview": dict(
+        tag="Ka5", entry=ENTRY, authors="R. E. Kastner",
+        title="The Transactional Interpretation and its Evolution into the 21st Century: An Overview",
+        year=2016, url="https://arxiv.org/abs/1608.00660",
+        note="arXiv:1608.00660. Describes the transactional interpretation: the quantum state as an offer wave, the "
+             "adjoint response of an absorber as a confirmation wave, after the half-retarded, half-advanced emitter field of "
+             "Wheeler and Feynman.", status="arXiv preprint; read as the preprint, not checked against a published version."),
+    "kasner-1921": dict(
+        tag="Ks", entry=ENTRY, authors="E. Kasner", title="Geometrical theorems on Einstein's cosmological equations",
+        year=1921, url="https://doi.org/10.1007/s10714-007-0574-4",
+        note="American Journal of Mathematics 43, 217-221 (1921); republished in General Relativity and Gravitation 40, 865 (2008) "
+             "(the DOI is that of the republication). The first derivation of the vacuum solutions with power-law exponents, whose "
+             "exponents are the Kasner exponents.", status="Published; cited from the bibliographic record of the republication."),
     "kastner-symmetrization": dict(
         tag="Ka4", entry=ENTRY, authors="R. E. Kastner", title="The Physics Behind Symmetrization",
         year=2026, url="https://arxiv.org/abs/2606.22298",
