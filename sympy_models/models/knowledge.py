@@ -28,7 +28,8 @@ from eqlib import Equation, check, register
 
 NAME = "knowledge"
 # models that export BRIDGES (registered key -> knowledge-base equations); each must sort before this module
-BRIDGE_MODELS = ("carcassi", "carcassi_bridges", "classical_counting", "classical_relativistic", "complex_inner_product", "gauging_monotile", "irreducible_evolution")
+BRIDGE_MODELS = ("adlam_kastner", "carcassi", "carcassi_bridges", "carcassi_field", "chair44_slices", "classical_counting", "classical_multi_dof", "classical_relativistic", "classical_transport",
+                 "complex_inner_product", "gauging_monotile", "irreducible_evolution", "irreducible_momentum")
 
 # Pivots whose joins are registered as equations: the repository's themes, statistical mechanics,
 # lattice scaling and running couplings. The library yields many more joins (kb.all_joins()); the
