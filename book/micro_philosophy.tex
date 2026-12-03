@@ -1,13 +1,20 @@
 % Section 1 of the combined book (book/micro_book.tex). Label prefix: mf:
 % Philosophy of physics around the book: what a state is, relative to what it is described, what a measurement costs,
-% and what time is. The works of Adlam and Kastner cited here were read as abstracts only.
+% and what time is. Of the works of Adlam and Kastner cited here, three papers of Adlam (retrocausality, collapse in relational
+% approaches, kinds of relationality) were read in the text through automated summaries, two of them not to the end; Kastner's
+% overview of the transactional interpretation only as excerpts; and the rest as abstracts.
 \section{Philosophical connections: discernibility, relations, measurement and time}\label{mf:philosophy}
 A derivation of mechanics from assumptions about states is a philosophical project as much as a mathematical one: it
 has to say what a state is before it can say how one evolves. This section places the book among recent work in the
-philosophy of physics by Emily Adlam and Ruth Kastner. It is a map and not an argument. \emph{We read these nine works
-as abstracts only}, so each is described by what its abstract says, and a connection drawn here is ours: we do not
-claim that either author would accept it, or that Carcassi's derivation supports their positions. Where a connection
-touches something the book computes, the equation is given.
+philosophy of physics by Emily Adlam and Ruth Kastner. It is a map and not an argument. \emph{We read most of these works
+as abstracts only}. The exceptions are three papers of Adlam, read in the text through automated summaries: the one on
+retrocausality and the one on kinds of relationality, whose last pages the summaries did not
+reach~\cite{adlam-retrocausality,adlam-relationality}, and the one on collapse~\cite{adlam-collapse}; and Kastner's overview of the
+transactional interpretation, of which we saw excerpts~\cite{kastner-ti-overview}. A preprint of Palmer, added in Section~\ref{mf:rational}, was read the same way. Each other work is described by what its
+abstract says, and a connection drawn here is ours: we do not claim that either author would accept it, or that
+Carcassi's derivation supports their positions. Where a connection touches something the book computes, the equation
+is given. The computations added in this version are small: they are the elementary mathematics that a comparison rests
+on, checked once, and each says in its notes what it does not show.
 
 \subsection{A state is what can be told apart}\label{mf:discernibility}
 The oldest question here is Leibniz's: can two things differ only in number, with no property to tell them apart?
@@ -43,6 +50,15 @@ their spins \checked{Eq.~\eqref{ceq:ghr_loop_values}}, so the energy of the regi
 from symmetric under each exchange. In that model a permutation is not a redundancy; it is the Hamiltonian. This is
 an instance in the direction of Kastner's caution, in a toy model, and no more.
 
+The arithmetic of exchange is small enough to do by hand. Of the $N^2$ states of two particles in $N$ levels,
+$N(N+1)/2$ are symmetric and $N(N-1)/2$ antisymmetric. In scattering, the amplitude of two identical spinless particles is
+symmetrised, and the intensity is the sum of the two direct intensities plus an exchange term,
+$2\,\mathrm{Re}\,f(\theta)f^*(\pi-\theta)$; at $90^\circ$ the symmetric intensity is twice that of distinguishable
+particles and the antisymmetric one is zero \checked{Eq.~\eqref{ceq:akp_exchange}} (Figure~\ref{fig:ph-exchange}). The
+exchange term is the same kind of object as the interference term of the derivation, a correlation between two amplitudes.
+That the two channels related by exchange are physically distinct, as Kastner argues, is what the term would measure; the
+arithmetic does not say whether they are.
+
 \subsection{Described relative to what}\label{mf:relational}
 Relational quantum mechanics holds that a quantum state describes a system relative to another system. Adlam
 develops a version in which the relations are part of the theory and dynamical~\cite{adlam-relationality}, and
@@ -60,6 +76,30 @@ close in form to Adlam's conclusion, reached from another side. Third, the knowl
 modest sense: a letter is not a quantity, and an equation can be joined to another only through a declared reading
 (Section~\ref{sec:kb}). The finite-detector argument of Banks belongs here too: what can be described depends on the
 system doing the describing \checked{Eq.~\eqref{ceq:gcr_state_count}}.
+
+\paragraph{Two observers, one system.} In the text of her paper on kinds of relationality Adlam separates the state that
+predicts an observer's future interactions from what is the case, and argues that only the first need be relative. Her
+example is Wigner's friend. The friend measures a system prepared in $a|0\rangle+b|1\rangle$; relative to the friend it
+then has a definite value, and relative to Wigner, who treats the two together, they are in $a|0\rangle|0\rangle+b|1\rangle|1\rangle$.
+The arithmetic is short. The system alone is pure relative to the friend and mixed relative to Wigner, with entropy up to
+$\ln2$; a look at the friend's record in the measured basis agrees with the system with probability one, which is what the
+postulate of cross-perspective links asks for; and in the conjugate basis the two agree with probability $\frac12+ab$, not
+the $\frac12$ of a mixture, so Wigner's state is not ignorance of the friend's result
+\checked{Eq.~\eqref{ceq:akp_relative_states}} (Figure~\ref{fig:ct-relational}a). The entropy of one system thus depends on
+who describes it, as the entropy of a distribution depends on the coordinates. Whether the friend's result is an
+absolute fact is where Adlam and orthodox relational quantum mechanics part; the numbers are the same on both sides.
+
+\paragraph{A reference is not described relative to itself.} In the paper on collapse Adlam compares a relative state to the
+position of a ball relative to a table, which is held fixed and is not a variable; a reference has no state relative to
+itself, the description relative to it is an approximation good while the coupling is weak, and an event is the stretch in
+which it fails. The first half has an exact classical model in the language of the derivation. Take positions relative to a
+reference particle. Its own relative position is identically zero, and one degree of freedom has left the description.
+With the reference's position kept alongside, the change of variables has Jacobian one and the entropy is unchanged; but the
+relative positions of two independent systems carry the spread of the reference and are correlated through it, with a
+mutual information that vanishes only when the reference is sharp \checked{Eq.~\eqref{ceq:akp_reference}}
+(Figure~\ref{fig:ct-relational}b). What the relative description omits, the reference's own state, shows up as correlation
+among the things described: this is the unstated part of the derivation in a model one can compute. The discontinuity
+when system and reference interact is not modelled here, and nothing quantum is.
 
 \subsection{What a measurement costs: one bit}\label{mf:bit}
 Kastner argues that Maxwell's demon is defeated by the entropy cost of measurement and not of erasure: localising a
@@ -98,6 +138,69 @@ that talk of time often runs together: the order in which a substitution emits i
 read one way only, while no dynamics of the model prefers a direction, and the handedness of the tiling is
 independent of the sign that time reversal flips \checked{Eq.~\eqref{ceq:ghr_reflections}}. A record with a direction
 and no arrow is at least a reminder that the two are different questions.
+
+\paragraph{All at once, made concrete.} In the text of Adlam's paper the all-at-once picture is a law on whole histories:
+it assigns probability to a complete mosaic, and the actual history must satisfy the constraint, with influence running both
+ways and no directed process; she ties it to Wharton's Lagrangian models, in which end conditions play the part that the initial
+state plays in dynamics. Mechanics has a precise version of the contrast. Give the oscillator its position at two times and the
+history is the stationary path, unique unless the duration is a multiple of $\pi/\omega$, where the data have no
+solution or a whole family; the classical action of the path is the generating function of the canonical map, with
+$p_0=-\partial S/\partial a$ and $p_T=\partial S/\partial b$, and the obstruction is the vanishing of
+$\partial q_T/\partial p_0$ \checked{Eq.~\eqref{ceq:akp_all_at_once}} (Figure~\ref{fig:ph-allatonce}). So where both
+descriptions exist they agree and are related by a symplectic map, which is the structure the derivation
+starts from (Appendix~\ref{mc:classical}); the end-condition form is defined on less. For the Lagrangian of the note on the
+Lagrangian, linear in the velocity, the constraint is satisfied by every history and chooses none
+\checked{Eq.~\eqref{ceq:akp_nothing_selected}}. None of this tests Adlam's claim about quantum correlations, which is
+about probabilities over mosaics and not about one deterministic system.
+
+\paragraph{Retarded, advanced, and half of each.} Kastner's transactional picture takes the quantum state as an offer wave
+and the response of an absorber as a confirmation wave, after the half-retarded, half-advanced field of Wheeler and
+Feynman~\cite{kastner-ti-overview}. Two elementary facts sit under it. The wave equation has a retarded and an advanced
+Green function, one in each light cone, and their difference is a free solution; and for the Schr\"odinger equation the
+conjugate of a solution, with time reversed, is again a solution, so the adjoint of an offer wave is a time-reversed offer
+wave, and the product of the two is the Born weight \checked{Eq.~\eqref{ceq:akp_advanced_retarded}}
+(Figure~\ref{fig:ph-waves}). For a packet with real symmetric initial data the two coincide; with a momentum kick they do not.
+These are properties of two equations. That absorbers answer with confirmation waves, and that this is how events
+happen, are Kastner's claims and are not tested. Note also that the derivation's own remark, that deterministic and reversible
+evolution cannot supply an arrow, applies equally to the time-symmetric equations used here.
+
+\subsection{Against the continuum: rational states}\label{mf:rational}
+The derivation of Carcassi obtains the continuum: densities, differentiable state variables and an invariant measure
+follow from assumptions on states (Appendix~\ref{mc:classical}). T.~Palmer argues the opposite, that the continuum of
+Hilbert space is the source of the puzzles of quantum mechanics, and proposes to keep only the states of a qubit whose
+squared amplitude and phase are rational with a common denominator $L$~\cite{palmer-raqm}. We read this preprint
+through an automated summary of its text, in which several equations were garbled, and did not read its companion papers;
+it is not peer reviewed. What can be checked without taking a side is the mathematics underneath.
+
+The engine is Niven's theorem: an angle that is a rational part of a turn has a rational cosine at only eight places,
+the multiples of $60^\circ$ and $90^\circ$, because $2\cos n\theta$ is a monic integer polynomial in $2\cos\theta$
+\checked{Eq.~\eqref{ceq:rqs_niven}}. The level-$L$ sphere has $L(L-1)+2$ points, fourteen at $L=4$, and they sit on a grid that is
+even in $\phi$ and in $\cos\theta$, the canonical coordinates of the sphere, so every cell has the same symplectic area
+\checked{Eq.~\eqref{ceq:rqs_sphere_count}} (Figure~\ref{fig:ph-rational}). The discretisation is therefore a count of states
+by cells of the measure that the derivation reaches from the other direction, and the two programmes disagree about which
+is primary and not about the measure. A state is a string of $L$ signs, whose mean is $\cos\theta$ and whose spread is
+$\sin\theta$; the imaginary unit is the signed permutation $(a_1,a_2)\mapsto(-a_2,a_1)$, which is the complex structure
+of the derivation (Appendix~\ref{mc:quantum}), and four signs carry quaternions \checked{Eq.~\eqref{ceq:rqs_bit_strings}}.
+An inequality between two sines and a cosine, read for the angles from a unit vector to three orthogonal axes, is the
+uncertainty relation of a qubit \checked{Eq.~\eqref{ceq:rqs_inequality}}; that reading is ours.
+
+Two remarks connect it to the rest of this chapter. Palmer locates the violation of Bell's inequality in a failure of
+measurement independence for the exact settings, and calls the result holism and not nonlocality; this sits beside the
+all-at-once road of Adlam, where the constraint is on the whole history, and we have checked neither argument. And the
+edges of the Spectre run in all twelve directions at multiples of $30^\circ$: eight of these are Niven's angles and the
+other four have cosine $\pm\sqrt3/2$, the number that sets the Hat's edge ratio (Section~\ref{mm:connections}). That is a
+remark about the number twelve and is not in his paper.
+
+\subsection{An orbit that closes: Kasner exponents}\label{mf:kasner}
+The monotile note of Hartshorn and Romanov meets a cosmological map in one place. The Kasner solutions of 1921 have
+power-law exponents with $\sum p_i=1$ and $\sum p_i^2=1$, so that the volume grows linearly in time and the second
+condition is a constraint, the vanishing of a Hamiltonian, as the invariant Hamiltonian vanishes on the states in the
+relativistic derivation (Appendix~\ref{mc:relativity}) \checked{Eq.~\eqref{ceq:akp_kasner}}. Parametrised by one number $u$, they lie
+on a circle (Figure~\ref{fig:ph-kasner}), and the step $u\to u-1$ that takes one epoch to the next acts on them by a
+fractional-linear map. On the orbit of $3+\sqrt{15}$ the exponents return after seven epochs, with the multiplier
+$(4+\sqrt{15})^2$ that is the fourth power of the Spectre's length factor. That is a fact about a continued fraction and
+the unit of $\mathbb Z[\sqrt{15}]$, and holds for every periodic one; the tiling does not dictate the cosmology or the
+reverse (Section~\ref{mm:connections}).
 
 \subsection{Interference needs every component}\label{mf:interference}
 Kastner's analysis of a nested-interferometer experiment argues that an account using only one component of the
