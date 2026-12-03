@@ -36,11 +36,16 @@ A deterministic and reversible evolution must preserve this structure, so it is 
 one has a Hamiltonian: preserving the area is the vanishing of a curl, hence a gradient
 \checked{Eq.~\eqref{ceq:ccl_area_hamilton}; the paper's example in non-conjugate coordinates,
 Eq.~\eqref{ceq:ccl_example}}. With several degrees of freedom two things are conserved, the area in each and their
-independence; conserving the volume alone is weaker \checked{Eq.~\eqref{ceq:ccl_two_degrees}}. The substitution of a
-tiling gives a discrete contrast: it conserves a count of tiles and not an area (Appendix~\ref{mm:substitution}).
+independence; conserving the volume alone is weaker \checked{Eq.~\eqref{ceq:ccl_two_degrees}}. In linear and Gaussian
+cases this is computed: the volume form is the product of the area forms \checked{Eq.~\eqref{ceq:gcm_volume_form}},
+a map with unit determinant can move entropy from one degree of freedom to another where a canonical one cannot
+\checked{Eq.~\eqref{ceq:gcm_marginals}}, a canonical coupling keeps the total entropy and correlates the parts
+\checked{Eq.~\eqref{ceq:gcm_coupling}} (for counts of points the same contrast is the volume law of independent points against the boundary law of an ordered set, \checked{Eqs.~\eqref{ceq:huc_volume_law}, \eqref{ceq:huc_lattice_bit}}), and the two conservation laws are the paper's reading of Gromov's non-squeezing
+theorem, sampled here in its linear form \checked{Eq.~\eqref{ceq:gcm_non_squeezing}}. The substitution of a
+Each state is labelled by the values its variables had at the start, and these transported variables are conjugate \checked{Eq.~\eqref{ceq:ctt_transported_canonical}}; a distribution carried along with them solves the Liouville equation \checked{Eq.~\eqref{ceq:ctt_liouville}}. A density depends on the units, and a change of unit shifts the entropy by a constant \checked{Eq.~\eqref{ceq:ctt_units}}. The remark that such a system cannot tell time is the statement that no invariant quantity changes: the phase-space volume would be one, and it is constant under Hamiltonian flow but falls as $e^{-\gamma t}$ under a damped one \checked{Eq.~\eqref{ceq:ctt_clock}} (Figure~\ref{fig:carcassi-boost}b). tiling gives a discrete contrast: it conserves a count of tiles and not an area (Appendix~\ref{mm:substitution}).
 
 \subsection{Time, relativity and kinematics}\label{mc:relativity}
-If the labelling depends on time, time must be labelled too. It adds a degree of freedom $(t,E)$ that labels no new
+If the labelling depends on time, time must be labelled too. A change of the time variable $\hat t=f(t)$ keeps the equations Hamiltonian only with $\hat H=H/f'$, which depends on time unless $f$ is linear, and the extended two-form is preserved when the energy scales the same way \checked{Eq.~\eqref{ceq:ctt_time_change}}. It adds a degree of freedom $(t,E)$ that labels no new
 states, and the conserved form becomes $dq\wedge dp-dt\wedge dE$, with a minus sign. The evolution along a parameter
 $s$ has an invariant Hamiltonian that vanishes on the states, $\mathcal H=\lambda(H-E)$
 \checked{Eqs.~\eqref{ceq:crl_invariant_equations}, \eqref{ceq:crl_lambda_form}}. For a free particle $\lambda$ is the
@@ -79,6 +84,14 @@ Schr\"odinger equation, which in finite dimension is Hamilton's equations again
 \checked{Eq.~\eqref{ceq:qev_schroedinger_hamilton}}. All pure states carry the same entropy, so any two are joined by a
 unitary \checked{Eqs.~\eqref{ceq:cip_entropy}, \eqref{ceq:qev_joining_states}}. With time and kinematic equivalence
 the constraint $\mathcal H\psi=0$ is the Klein--Gordon equation \checked{Eq.~\eqref{ceq:qev_invariant_hamiltonian}}.
+
+The conjugate quantity gets its operator from covariance: $-\imath\hbar\,d/dq$ follows the covector rule under a change
+of state variable, and the change from $q$ to $p$ is the Fourier transform
+\checked{Eqs.~\eqref{ceq:qmo_covariance}, \eqref{ceq:qmo_fourier}}. A Gaussian state saturates the Heisenberg bound and
+the entropic bound \checked{Eq.~\eqref{ceq:qmo_gaussian_pair}}, which is the classical bound of
+Section~\ref{mc:uncertainty} with the entropy shared between the two variables. On a circle the momentum is discrete
+and its values in a strip of phase space number the area of the strip in units of $2\pi\hbar$
+\checked{Eq.~\eqref{ceq:qmo_circle}}; Figure~\ref{fig:carcassi-momentum} draws the bound and the count.
 
 The paper is explicit about what this leaves out. Measurement is not a deterministic and reversible evolution, and it
 is described by a separate, non-deterministic process (the projection postulate). And a deterministic and reversible
